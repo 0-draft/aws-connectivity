@@ -1,3 +1,6 @@
+<!-- markdownlint-disable-next-line MD033 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/aws-connectivity-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/aws-connectivity-light.png" width="96"></picture>
+
 # aws-connectivity
 
 [![ci](https://github.com/0-draft/aws-connectivity/actions/workflows/ci.yml/badge.svg)](https://github.com/0-draft/aws-connectivity/actions/workflows/ci.yml)
