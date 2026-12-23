@@ -104,6 +104,7 @@ If you exceed your allocation, the BGP session goes **idle** and reports `DOWN`.
 - **Hosted connections**: both you and the partner receive the notifications.
 - **Third-party (partner or carrier) maintenance**: AWS has no visibility into it. Ask your provider.
 - **Where notices arrive**: AWS Health, the Health Dashboard, EventBridge integration, and AWS User Notifications (email delivery moved there on 2025-12-25). Add alternate contacts or distribution lists.
+- **BGP signal**: on private and transit VIFs, routes from the endpoint under planned maintenance carry `7224:2200` and `65535:0` plus three extra ASNs in AS_PATH (since 2026-12-09). Seeing them in your BGP table confirms the drain has started.
 - **No rescheduling**: AWS does not postpone or cancel maintenance for individual customers, because devices are shared.
 
 Route AWS Health events to EventBridge, then to your ticketing system or chat. Before a known window, you can shift traffic proactively with local preference communities.

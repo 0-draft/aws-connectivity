@@ -89,8 +89,8 @@ export function PeopleSection() {
           }}
         >
           {t({
-            en: "Since 2026-10-05, Client VPN can check device posture from CrowdStrike, Jamf or JumpCloud with Cedar policies, re-evaluated continuously. It needs AWS VPN Client 6.2.0 or later.",
-            ja: "2026-10-05 から、Client VPN は CrowdStrike・Jamf・JumpCloud の端末状態を Cedar ポリシーで継続的に評価できます。AWS VPN Client 6.2.0 以降が必要。",
+            en: "Since 2026-10-05, Client VPN can check device posture from CrowdStrike, Jamf or JumpCloud with Cedar policies, re-evaluated continuously. It needs AWS VPN Client 6.2.0 or later. If you already use an SSE provider, VPC SSE connect (2026-11-29) attaches it to a Transit Gateway or Cloud WAN.",
+            ja: "2026-10-05 から、Client VPN は CrowdStrike・Jamf・JumpCloud の端末状態を Cedar ポリシーで継続的に評価できます。AWS VPN Client 6.2.0 以降が必要。すでに SSE 事業者を使っているなら、VPC SSE connect (2026-11-29) で Transit Gateway や Cloud WAN に直接つなげられます。",
           })}
         </Callout>
       </div>

@@ -1,6 +1,6 @@
 # Private access to AWS services and SaaS from on-premises
 
-This page covers how a corporate network (data center, office, branch) reaches AWS *service APIs* (S3, DynamoDB, KMS, ECR, STS, ...) and third-party SaaS without the public internet, and the reverse: how AWS workloads reach on-premises services privately. It assumes you already have a Direct Connect (DX) or Site-to-Site VPN path into a VPC (see the earlier pages); here the question is what sits at the AWS end of that path and how the names resolve to it. Verified as of 2026-10-10 against AWS documentation, What's New posts, the AWS Price List API and AWS blogs. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-11-09. Prices are USD for Asia Pacific (Tokyo, `ap-northeast-1`) unless stated.
+This page covers how a corporate network (data center, office, branch) reaches AWS *service APIs* (S3, DynamoDB, KMS, ECR, STS, ...) and third-party SaaS without the public internet, and the reverse: how AWS workloads reach on-premises services privately. It assumes you already have a Direct Connect (DX) or Site-to-Site VPN path into a VPC (see the earlier pages); here the question is what sits at the AWS end of that path and how the names resolve to it. Verified as of 2026-10-10 against AWS documentation, What's New posts, the AWS Price List API and AWS blogs. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-12-24. Prices are USD for Asia Pacific (Tokyo, `ap-northeast-1`) unless stated.
 
 ## The one rule that explains everything
 
@@ -142,7 +142,7 @@ PrivateLink **tunnel endpoints** (2026-09-18, 28 Regions incl. Tokyo and Osaka) 
 | Lattice resource configuration | Resource gateway + resource config with on-prem IP/DNS | Lattice-generated or custom domain |
 | Tunnel endpoint (2026-09) | CIDR resource config | Resource gateway DNS resolution set to `IN_VPC` |
 
-## Pricing (Tokyo, from AWS Price List API, AmazonVPC offer published 2026-09-17)
+## Pricing (Tokyo, from AWS Price List API, AmazonVPC offer published 2026-12-14)
 
 | Item | Price |
 | --- | --- |

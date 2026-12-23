@@ -11,7 +11,7 @@ _Last verified: 2026-10-12._
 | Private VIF to VGW | One VPC in the same Region as the DX location | 1 VPC per VIF |
 | Private VIF to DX gateway to VGWs | Up to 20 VPCs (VGWs) in any Regions and accounts, no transitive routing | 20 VGWs per DXGW. 30 private or transit VIFs per DXGW. |
 | Transit VIF to DX gateway to TGW | Many VPCs through TGW, transitive routing, Private IP VPN | 6 TGWs per DXGW. 4 transit VIFs per dedicated connection. 200 prefixes per TGW advertised to on-premises. |
-| Transit VIF to DX gateway to Cloud WAN | Global, policy-driven WAN with segments (since 2024-11-25) | 5,000 prefixes advertised to on-premises. DX communities are not supported inside Cloud WAN. |
+| Transit VIF to DX gateway to Cloud WAN | Global, policy-driven WAN with segments (since 2024-11-25) | 5,000 prefixes advertised to on-premises. Communities under your own ASN pass through Cloud WAN since 2026-11-12; `7224:*` is stripped. |
 | Public VIF | AWS public endpoints (S3, public APIs, VPN endpoints) over DX | 1,000 routes per session |
 | SiteLink | Site-to-site traffic between DX locations without going through a Region | $0.50 per VIF-hour plus per-GB |
 
@@ -83,8 +83,8 @@ flowchart LR
 
 ## Pattern 8: Multicloud and last mile (2025–2026)
 
-- **AWS Interconnect – multicloud**: previewed 2025-11-30, GA 2026-04-13. It gives managed private links from VPC, TGW, or Cloud WAN to Google Cloud (GA), Oracle OCI (GA 2026-07), and Microsoft Azure (preview 2026-08). There is a free 500 Mbps local tier per Region (from May 2026). Consider it before building DX-to-colo-to-other-cloud chains yourself.
-- **AWS Interconnect – last mile**: with Lumen in the US, previewed 2025-11 and GA 2026-04. AWS orchestrates the circuit, BGP, and VLAN from the console. Bandwidth scales from 1 to 100 Gbps, and MACsec is on by default.
+- **AWS Interconnect – multicloud**: previewed 2025-11-30, GA 2026-04-13. It gives managed private links from VPC, TGW, or Cloud WAN to Google Cloud (GA), Oracle OCI (GA 2026-07), and Microsoft Azure (GA 2026-11-17). Tokyo is paired with Google Cloud only. There is a free 500 Mbps local tier per Region (from May 2026). Consider it before building DX-to-colo-to-other-cloud chains yourself.
+- **AWS Interconnect – last mile**: US only, GA with Lumen (2026-04), AT&T (2026-11-30) and Megaport (2026-12-04), with Equinix in preview. AWS orchestrates the circuit, BGP, and VLAN from the console. Bandwidth scales from 1 to 100 Gbps, and MACsec is on by default.
 
 ## Anti-patterns
 
@@ -176,6 +176,10 @@ flowchart TD
 - AWS Interconnect – multicloud GA (2026-04-13): <https://aws.amazon.com/about-aws/whats-new/2026/04/aws-announces-ga-AWS-interconnect-multicloud/>
 - AWS Interconnect – multicloud with OCI GA (2026-07): <https://aws.amazon.com/about-aws/whats-new/2026/07/aws-announces-AWS-interconnect-multicloud-OCI-GA/>
 - AWS Interconnect – multicloud with Azure preview (2026-08): <https://aws.amazon.com/about-aws/whats-new/2026/08/aws-announces-AWS-interconnect-multicloud-microsoft-azure-preview/>
+- AWS Interconnect – multicloud with Azure GA (2026-11-17): <https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/>
 - AWS Interconnect – last mile GA (2026-04): <https://aws.amazon.com/about-aws/whats-new/2026/04/aws-announces-ga-AWS-interconnect-last-mile/>
+- AWS Interconnect – last mile with AT&T GA (2026-11-30): <https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/>
+- AWS Interconnect – last mile with Megaport GA (2026-12-04): <https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/>
+- AWS Interconnect Region availability: <https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html>
 - Knowledge Center, asymmetric routing: <https://repost.aws/knowledge-center/direct-connect-asymmetric-routing>
 - DX SLA: <https://aws.amazon.com/directconnect/sla/>

@@ -132,7 +132,7 @@ For traffic from a Region to on-prem over private or transit VIFs (routing-and-b
 - Communities are mutually exclusive per prefix and evaluated before AS_PATH, so prepending cannot beat a local preference tag.
 - Untagged ECMP works when the sending Region has two or more paths from locations in its own associated Region, or two or more from locations outside it.
 - With SiteLink on a VIF, Regions prefer the shortest AS_PATH regardless of the location's associated Region.
-- Not honored in Cloud WAN DXGW attachments.
+- With a Cloud WAN DXGW attachment, `7224:*` tags are removed before the route reaches the core network. Use communities under your own ASN with a Cloud WAN routing policy there (since 2026-11-12).
 
 Public VIFs: AWS uses longest prefix match and AS_PATH; on a full tie between two Regions' public VIFs it prefers the home Region; load balancing across public VIFs requires them to be in the same Region. Scope communities you set (`7224:9100` local Region, `7224:9200` continent, `7224:9300` global, default global) limit how far your prefixes propagate. AWS tags its own prefixes `7224:8100` (same Region), `7224:8200` (same continent) or nothing (other continents), all with `NO_EXPORT`.
 
@@ -144,7 +144,7 @@ Public VIFs: AWS uses longest prefix match and AS_PATH; on a full tie between tw
 | Local preference | Via 7224:7100/7200/7300 only | No | No | No | Via routing policy |
 | AS_PATH length | Yes | Yes (stripped if private ASN) | Yes (between VPNs) | Yes (within one attachment type) | Yes (before attachment type) |
 | MED | Yes, low priority | Not documented | Yes, if first AS matches | Yes (defaults 0 DX, 100 VPN/Connect) | Yes |
-| Communities | 7224:7xxx; others pass via SiteLink | 7224:9xxx scope | No | No | Via routing policy (not on DX or TGW peering attachments) |
+| Communities | 7224:7xxx; others pass via SiteLink | 7224:9xxx scope | No | No | Via routing policy (VPN, Connect and, since 2026-11-12, DX; not TGW peering; `7224:*` is stripped) |
 
 ## Asymmetric routing and stateful firewalls
 
@@ -163,7 +163,7 @@ Asymmetry happens when the forward and return paths differ. Stateless routing do
 | DX BGP without BFD | Hold timer, default 90 s (minimum 3 s) | DX BGP settings |
 | Site-to-Site VPN BGP | Hold time default 30 s | re:Post VPN BGP troubleshooting |
 | Site-to-Site VPN dead peer detection | Default DPD timeout 40 s (minimum 30 s) | EC2 VPN tunnel options API |
-| DX planned maintenance | Announced 14 days ahead, up to 4-hour window | DX maintenance docs |
+| DX planned maintenance | Announced 14 days ahead, up to 4-hour window; routes tagged `7224:2200` and `65535:0` while traffic drains | DX maintenance docs |
 
 AWS does not publish convergence times for propagation inside a VGW, TGW or Cloud WAN after BGP withdraws a route. Test with the DX failover test (BGP down on a chosen VIF, default 180 minutes, up to 72 hours) or AWS Fault Injection Service BGP disruption (2025-12).
 
@@ -285,7 +285,7 @@ DX_EDGE(dst) for private/transit VIFs:
 - Using a static VPN as a DX backup on a TGW. The static route wins over DX for the same prefix.
 - Advertising more specific prefixes over the backup VPN than over DX, which steals traffic and creates asymmetry.
 - Expecting a propagated more specific route to override the VPC `local` route.
-- Expecting `7224:7xxx` communities to work through a Cloud WAN DXGW attachment.
+- Expecting `7224:7xxx` communities to reach a Cloud WAN core network. They are stripped; communities under your own ASN pass since 2026-11-12.
 - Setting AWS-side preference with communities and forgetting the on-prem side, which gives asymmetric flows through stateful firewalls.
 - Reading the TGW route table to check a backup path: only the active route is shown.
 - Assuming ECMP between a DX path and a VPN path. Different attachment types never share traffic.

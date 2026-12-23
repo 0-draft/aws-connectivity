@@ -1,6 +1,6 @@
 # AWS Site-to-Site VPN
 
-This page covers AWS Site-to-Site VPN, the managed IPsec service that connects an on-premises network (data center, office, branch) to AWS over the internet or over Direct Connect. It covers where a VPN can terminate on the AWS side, the customer gateway, tunnels and routing, crypto options, bandwidth, acceleration, private IP VPN, IPv6, logging, route priority, quotas, pricing and the SLA. Every number was checked against AWS documentation, What's New posts, the AWS Price List API and AWS blogs, verified as of 2026-10-10. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-11-09. Where AWS sources disagree with each other, the page says so instead of picking one silently.
+This page covers AWS Site-to-Site VPN, the managed IPsec service that connects an on-premises network (data center, office, branch) to AWS over the internet or over Direct Connect. It covers where a VPN can terminate on the AWS side, the customer gateway, tunnels and routing, crypto options, bandwidth, acceleration, private IP VPN, IPv6, logging, route priority, quotas, pricing and the SLA. Every number was checked against AWS documentation, What's New posts, the AWS Price List API and AWS blogs, verified as of 2026-10-10. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-12-24. Where AWS sources disagree with each other, the page says so instead of picking one silently.
 
 ## At a glance
 
@@ -91,6 +91,7 @@ These are the configurable tunnel options and their defaults from the Site-to-Si
 | Phase 2 DH groups | 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 | all |
 | Phase 1 / Phase 2 encryption | AES128, AES256, AES128-GCM-16, AES256-GCM-16 | all |
 | Phase 1 / Phase 2 integrity | SHA1, SHA2-256, SHA2-384, SHA2-512 | all |
+| Additional key exchanges (post-quantum) | Up to 7 rounds of ML-KEM-512, ML-KEM-768 or ML-KEM-1024 per phase; IKEv2 only | none |
 | Phase 1 lifetime | 900–28,800 s | 28,800 s (8 h) |
 | Phase 2 lifetime | 900–3,600 s, less than Phase 1 | 3,600 s (1 h) |
 | Rekey margin time | 60 s to half of Phase 2 lifetime | 270 s |
@@ -111,6 +112,16 @@ These are the configurable tunnel options and their defaults from the Site-to-Si
 AWS endpoints evaluate proposals starting from the lowest configured value regardless of the order your device proposes them, so restrict the allowed list with `modify-vpn-connection-options` / tunnel options if you want a specific algorithm to be chosen.
 
 The `GetActiveVpnTunnelStatus` API (2025-06-03) returns the currently negotiated IKE version, DH groups and algorithms, and `GetVpnConnectionDeviceSampleConfiguration` gained a `recommended` parameter that emits best-practice crypto settings.
+
+**Defaults change on 2027-03-01.** New connections created from that date allow only IKEv2, AES256-GCM-16, SHA2-384 and DH group 20 unless you choose otherwise. That includes connections created through CloudFormation, CDK or Terraform, so a template that relies on today's "everything allowed" defaults will stop negotiating with an older device. Existing connections keep their settings ([AWS blog](https://aws.amazon.com/blogs/networking-and-content-delivery/new-site-to-site-vpn-connections-will-default-to-recommended-cryptography/)).
+
+### Post-quantum key exchange
+
+Since 2026-11-19 a tunnel can add ML-KEM rounds on top of the classic Diffie-Hellman exchange (hybrid key exchange, RFC 9370), which protects recorded traffic against later decryption by a quantum computer.
+
+- It needs IKEv2 and a customer gateway device that supports RFC 9370 with the ML-KEM methods (transform IDs 35, 36 and 37).
+- Set it in both Phase 1 and Phase 2. If a round is marked required and the device does not support it, the tunnel does not come up.
+- Existing tunnels do not change until you modify them. There is no extra charge.
 
 ### Authentication
 
@@ -311,6 +322,7 @@ AWS commits to a 99.95% Monthly Uptime Percentage per Site-to-Site VPN connectio
 | 2025-11-19 | Site-to-Site VPN Concentrator |
 | 2025-11-20 | BGP logs for VPN tunnels in CloudWatch |
 | 2026-05-06 | Modify tunnel bandwidth (Standard and Large) on existing connections |
+| 2026-11-19 | Post-quantum (ML-KEM) hybrid key exchange for IKEv2 tunnels |
 
 ## Common traps
 
@@ -324,6 +336,7 @@ AWS commits to a 99.95% Monthly Uptime Percentage per Site-to-Site VPN connectio
 - Advertising more than 100 prefixes to a VGW or 1,000 to a TGW. The BGP session is torn down.
 - Using IKEv1 with startup action Add and no traffic. After an endpoint replacement the tunnel can stay DOWN until the CGW initiates.
 - Assuming the AWS side honors your proposal order. AWS picks the lowest configured value from its own list; restrict the list.
+- Relying on the default algorithms in a template. From 2027-03-01 new connections default to IKEv2, AES256-GCM-16, SHA2-384 and DH group 20 only; list older algorithms explicitly if the device needs them.
 - Using ASN 10124 in Tokyo or 7224 anywhere for the CGW.
 - Reading the pricing page examples as the full bill. They omit TGW data processing.
 - Mixing public-IP and private-IP VPNs in one ECMP group. Not supported.
@@ -333,6 +346,9 @@ AWS commits to a 99.95% Monthly Uptime Percentage per Site-to-Site VPN connectio
 - <https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html>
 - <https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html>
 - <https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html>
+- <https://docs.aws.amazon.com/vpn/latest/s2svpn/data-protection.html>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/site-to-site-vpn-post-quantum/>
+- <https://aws.amazon.com/blogs/networking-and-content-delivery/new-site-to-site-vpn-connections-will-default-to-recommended-cryptography/>
 - <https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-concentrator.html>
 - <https://docs.aws.amazon.com/vpn/latest/s2svpn/create-vpn-connection.html>
 - <https://docs.aws.amazon.com/vpn/latest/s2svpn/create-vpn-concentrator.html>

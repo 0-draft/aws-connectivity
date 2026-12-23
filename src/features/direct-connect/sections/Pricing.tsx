@@ -79,7 +79,10 @@ const SRC_LABEL: Record<SourceRegion, L> = {
   },
   india: { en: "India", ja: "インド" },
   australia: { en: "Australia / Auckland", ja: "オーストラリア / オークランド" },
-  "south-america": { en: "São Paulo / Mexico", ja: "サンパウロ / メキシコ" },
+  "south-america": {
+    en: "São Paulo / Mexico / Chile",
+    ja: "サンパウロ / メキシコ / チリ",
+  },
 };
 
 const usd = (n: number) =>

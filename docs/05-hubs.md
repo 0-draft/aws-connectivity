@@ -1,6 +1,6 @@
 # Where the on-prem path lands: AWS-side hubs
 
-This page covers what an on-prem connection (Direct Connect or Site-to-Site VPN) terminates on inside AWS and how routes get from there into VPCs: the virtual private gateway (VGW), the Direct Connect gateway (DXGW), AWS Transit Gateway (TGW) and AWS Cloud WAN. It explains VPC route tables and route propagation, TGW route tables, associations and propagations, Policy-Based Routing (2026), appliance mode, inspection with AWS Network Firewall and Gateway Load Balancer, TGW peering, multi-Region designs, sharing, quotas and prices including Tokyo. Path selection between overlapping routes is in [06-routing-and-path-selection.md](06-routing-and-path-selection.md). Verified against AWS documentation, What's New posts and the AWS Price List API as of 2026-10-10. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-11-09.
+This page covers what an on-prem connection (Direct Connect or Site-to-Site VPN) terminates on inside AWS and how routes get from there into VPCs: the virtual private gateway (VGW), the Direct Connect gateway (DXGW), AWS Transit Gateway (TGW) and AWS Cloud WAN. It explains VPC route tables and route propagation, TGW route tables, associations and propagations, Policy-Based Routing (2026), appliance mode, inspection with AWS Network Firewall and Gateway Load Balancer, TGW peering, multi-Region designs, sharing, quotas and prices including Tokyo. Path selection between overlapping routes is in [06-routing-and-path-selection.md](06-routing-and-path-selection.md). Verified against AWS documentation, What's New posts and the AWS Price List API as of 2026-10-10. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-12-24.
 
 ## The four hubs at a glance
 
@@ -79,7 +79,9 @@ A TGW is a Regional layer 3 router. Attachments are both sources and destination
 | Connect (SD-WAN) | BGP over GRE | Up to 4 peers per attachment, 5 Gbps each, 20 Gbps per attachment |
 | Client VPN (2026-04) | Propagated | Native Client VPN attachment that keeps end-user source IPs |
 | Peering (intra- or inter-Region, or to a Cloud WAN CNE) | Static routes only | One peering between any two TGWs. No ECMP. Unique ASNs recommended |
-| Network function (AWS Network Firewall, 2025-06/07) | Static routes only | AWS-managed firewall endpoints in a service-owned VPC; appliance mode on automatically |
+| Network function: AWS Network Firewall (2025-06/07) | Static routes only | AWS-managed firewall endpoints in a service-owned VPC; appliance mode on automatically |
+| Network function: Gateway Load Balancer (2026-11-17) | Static routes only | Connects to a GWLB endpoint service, which can be in another account. TGW creates one endpoint per AZ you pick, so no inspection VPC attachment. One attachment per TGW and endpoint service. Encryption Support must be off on the TGW |
+| SSE connect (2026-11-29) | Propagated: default routes and the provider's SNAT ranges | Brings a Security Service Edge provider (Cisco, Netskope, Versa; Fortinet and Palo Alto in preview) into the TGW or Cloud WAN |
 
 ### Route tables, associations and propagations
 
@@ -121,11 +123,13 @@ Without appliance mode, a TGW keeps a flow in the AZ it entered. If the return p
 - Route propagation must be enabled in the route table associated with the appliance-mode attachment for AZ-aware selection; otherwise TGW falls back to flow-hash AZ selection.
 - Gateway Load Balancer hashes on the 5-tuple (or 3-tuple) and keeps a flow on one appliance; combined with appliance mode, firewalls no longer need SNAT for symmetry.
 - The Network Firewall network function attachment (native TGW integration) removes the inspection VPC entirely. AWS creates the firewall endpoints in a service-managed VPC and turns appliance mode on.
+- Third-party firewalls behind a Gateway Load Balancer have the same option since 2026-11-17: a network function attachment points the TGW straight at the GWLB endpoint service, with no endpoint subnets or route tables of your own.
+- With context sharing (2026-11-17), the TGW can pass the source's AWS context, such as subnet and security groups, to the firewall, so rules do not have to rely on IP addresses alone.
 
 ```mermaid
 flowchart LR
   ONP["On-prem via DX or VPN"] --> TGW["Transit Gateway"]
-  TGW -->|"RT: pre-inspection, 0.0.0.0/0 to firewall"| FW["Inspection: Network Firewall attachment or GWLB in an inspection VPC (appliance mode)"]
+  TGW -->|"RT: pre-inspection, 0.0.0.0/0 to firewall"| FW["Inspection: Network Firewall or GWLB attachment, or an inspection VPC (appliance mode)"]
   FW -->|"RT: post-inspection, propagated routes"| TGW
   TGW --> SPOKE["Spoke VPCs"]
 ```
@@ -136,6 +140,7 @@ Typical tables: spokes and the DXGW attachment are associated with a "pre-inspec
 
 - Peering works intra-Region (since 2021-12) and inter-Region, across accounts, IPv4 and IPv6. Routes are static only.
 - Inter-Region peering traffic is encrypted (AES-256) on the AWS network; data processing is not charged on the receiving TGW.
+- Multipath Resilience (2026-11-17, opt-in, billed per GB) sends each packet over several backbone paths and drops the duplicates, with a 99.999% SLA. It covers cross-Region VPC peering, TGW peering and Cloud WAN, and both sides must enable it. At launch it works only between us-east-1, us-east-2, us-west-1, us-west-2 and eu-west-1, so not from Tokyo or Osaka.
 - A DXGW can associate TGWs in up to 6 Regions, so on-prem can reach several Regions without peering. Give TGWs in different Regions unique ASNs.
 - AWS advises against multiple TGWs in one Region for availability. A TGW is already distributed (Hyperplane).
 
@@ -196,7 +201,9 @@ flowchart LR
 ### Cloud WAN facts relevant to on-prem paths
 
 - A DXGW attachment covers one segment, with edge locations set to all or specific. Each CNE advertises only its local routes to the DXGW, AS_PATH preserved.
-- DX BGP communities (7224:7xxx) and allowed prefixes are not supported on the Cloud WAN side. Routing policy is the replacement.
+- Allowed prefixes are not supported on the Cloud WAN side. Routing policy is the replacement.
+- Since 2026-11-12, standard BGP communities you send over the transit VIF reach the core network, where routing policies can match, add or remove them. Use your own ASN in the first half: `7224:*` (so `7224:7100`/`7200`/`7300` too), large and extended communities are removed before the route reaches the core network ([DX user guide](https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-cloud-wan.html)).
+- A policy version can be dry-run before you execute it (2026-12-02), and Flow Logs cover the core network, one edge or one attachment (2026-11-11).
 - Static routes pointing at a DXGW attachment are not supported. Private IP VPN and Connect attachments cannot use a DXGW attachment as transport. Private IP VPN terminates on a transit gateway only ([private-ip-dx](https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html)); to bring it into Cloud WAN, terminate it on a TGW and peer that TGW with the core network.
 - Routing policies are not supported on NFGs. Summarization resets attributes (MED 100, local preference 0, empty AS_PATH, no communities).
 - Tunnel-less Connect (2023-10) lets SD-WAN appliances peer by plain BGP at up to 100 Gbps per AZ.
@@ -223,7 +230,7 @@ flowchart LR
 
 ## Pricing
 
-USD list prices from the AWS Price List API (AmazonVPC offer published 2026-09-17, AWSCloudWAN offer published 2026-09-11, AWSNetworkFirewall offer published 2026-09-11). Monthly figures use 730 hours.
+USD list prices from the AWS Price List API (AmazonVPC offer published 2026-12-14, AWSCloudWAN offer published 2026-12-21, AWSNetworkFirewall offer published 2026-11-23). Monthly figures use 730 hours.
 
 | Item | Tokyo (ap-northeast-1) | Osaka (ap-northeast-3) | N. Virginia (us-east-1) |
 | --- | --- | --- | --- |
@@ -257,6 +264,13 @@ Worked example (Tokyo, own arithmetic): one TGW with 10 VPC attachments and one 
 | 2026-04 | Client VPN native TGW attachment |
 | 2026-07 | TGW Policy-Based Routing (policy tables) |
 | 2026-10-23 | TGW and Cloud WAN 1:1 NAT on attachments (static, stateless CIDR-to-CIDR translation) |
+| 2026-11-11 | Cloud WAN Flow Logs |
+| 2026-11-12 | BGP communities on Cloud WAN Direct Connect attachments |
+| 2026-11-17 | TGW network function attachment for Gateway Load Balancer; context sharing with firewalls |
+| 2026-11-17 | Multipath Resilience, 99.999% SLA for cross-Region traffic (five US and Ireland Regions) |
+| 2026-11-29 | VPC SSE connect GA on TGW and Cloud WAN |
+| 2026-12-02 | Cloud WAN policy dry run |
+| 2026-12-14 | TGW Policy-Based Routing in AWS GovCloud (US) |
 
 ## Common traps
 
@@ -316,3 +330,14 @@ Worked example (Tokyo, own arithmetic): one TGW with 10 VPC attachments and one 
 - <https://aws.amazon.com/blogs/aws/inspect-subnet-to-subnet-traffic-with-amazon-vpc-more-specific-routing/>
 - <https://repost.aws/knowledge-center/vpn-troubleshoot-routing>
 - 1:1 NAT in AWS Transit Gateway (2026-10-23): <https://docs.aws.amazon.com/vpc/latest/tgw/tgw-nat.html> and <https://aws.amazon.com/about-aws/whats-new/2026/10/aws-transit-gateway-cloud-wan-1-1-nat/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/aws-cloud-wan-flow-logs/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/cloud-wan-bgp-community-directconnect/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/transit-gateway-gwlb-integration/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/transit-gateway-firewall-context-sharing/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/vpc-tgw-cloudwan-99999-sla/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/>
+- <https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/connect-gwlb-tgw.html>
+- <https://docs.aws.amazon.com/vpc/latest/tgw/enable-multipath-resilience-tgw.html>
+- <https://docs.aws.amazon.com/network-manager/latest/sse-connect/what-is-sse-connect.html>

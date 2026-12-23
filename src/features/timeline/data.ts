@@ -852,6 +852,192 @@ const RAW: Launch[] = [
     },
     url: `${W}2026/10/aws-transit-gateway-cloud-wan-1-1-nat/`,
   },
+  {
+    date: "2026-11-09",
+    family: "dns",
+    title: {
+      en: "Several Route 53 Profiles per VPC",
+      ja: "VPC ごとに複数の Route 53 Profile",
+    },
+    why: {
+      en: "A central networking Profile and a team's own can apply to the same VPC",
+      ja: "ネットワーク部門の Profile とチーム独自の Profile を同じ VPC に適用できる",
+    },
+    url: `${W}2026/11/route-53-profiles-multiple-per-vpc/`,
+  },
+  {
+    date: "2026-11-11",
+    family: "hub",
+    title: { en: "Cloud WAN Flow Logs", ja: "Cloud WAN のフローログ" },
+    why: {
+      en: "One view of traffic between VPCs, Regions and on-prem",
+      ja: "VPC・リージョン・オンプレ間の通信をまとめて見られる",
+    },
+    url: `${W}2026/11/aws-cloud-wan-flow-logs/`,
+  },
+  {
+    date: "2026-11-12",
+    family: "hub",
+    title: {
+      en: "BGP communities on Cloud WAN Direct Connect attachments",
+      ja: "Cloud WAN の Direct Connect アタッチメントで BGP コミュニティ対応",
+    },
+    why: {
+      en: "Tags set on-prem can drive Cloud WAN routing policy",
+      ja: "オンプレで付けたタグを Cloud WAN のルーティングポリシーで使える",
+    },
+    url: `${W}2026/11/cloud-wan-bgp-community-directconnect/`,
+  },
+  {
+    date: "2026-11-17",
+    family: "dx",
+    title: {
+      en: "Interconnect – multicloud with Azure GA",
+      ja: "Interconnect – multicloud の Azure 対応が GA",
+    },
+    why: {
+      en: "Google Cloud, OCI and Azure are now all GA",
+      ja: "Google Cloud・OCI・Azure がすべて GA に",
+    },
+    url: `${W}2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/`,
+  },
+  {
+    date: "2026-11-17",
+    family: "hub",
+    title: {
+      en: "Transit Gateway attachment for Gateway Load Balancer",
+      ja: "Transit Gateway の Gateway Load Balancer アタッチメント",
+    },
+    why: {
+      en: "Third-party firewalls without an inspection VPC attachment",
+      ja: "検査 VPC のアタッチメントなしでサードパーティのファイアウォールを挟める",
+    },
+    url: `${W}2026/11/transit-gateway-gwlb-integration/`,
+  },
+  {
+    date: "2026-11-17",
+    family: "hub",
+    title: {
+      en: "Multipath Resilience with a 99.999% SLA",
+      ja: "Multipath Resilience (SLA 99.999%)",
+    },
+    why: {
+      en: "Duplicates cross-Region packets over several backbone paths; not in Tokyo yet",
+      ja: "リージョン間のパケットを複数のバックボーン経路に複製して送る。東京は未対応",
+    },
+    url: `${W}2026/11/vpc-tgw-cloudwan-99999-sla/`,
+  },
+  {
+    date: "2026-11-17",
+    family: "dns",
+    title: {
+      en: "Global Resolver over Cloud WAN",
+      ja: "Cloud WAN 経由の Global Resolver",
+    },
+    why: {
+      en: "One private resolver IP for on-prem, served from several Regions",
+      ja: "オンプレ向けの 1 つのプライベート IP に複数リージョンが応答",
+    },
+    url: `${W}2026/11/route-53-global-resolver-cloud-wan/`,
+  },
+  {
+    date: "2026-11-19",
+    family: "vpn",
+    title: {
+      en: "Post-quantum key exchange for Site-to-Site VPN",
+      ja: "Site-to-Site VPN の耐量子鍵交換",
+    },
+    why: {
+      en: "ML-KEM on IKEv2 tunnels protects traffic recorded today",
+      ja: "IKEv2 トンネルの ML-KEM で、いま記録された通信も将来の解読から守る",
+    },
+    url: `${W}2026/11/site-to-site-vpn-post-quantum/`,
+  },
+  {
+    date: "2026-11-19",
+    family: "dns",
+    title: {
+      en: "Route 53 health checks for private endpoints",
+      ja: "Route 53 のプライベートエンドポイントのヘルスチェック",
+    },
+    why: {
+      en: "DNS failover for private and on-prem targets without CloudWatch workarounds",
+      ja: "プライベートやオンプレの宛先を、CloudWatch の回避策なしで DNS フェイルオーバー",
+    },
+    url: `${W}2026/11/route-53-private-endpoint-health-checks/`,
+  },
+  {
+    date: "2026-11-20",
+    family: "dns",
+    title: {
+      en: "Public DNS fallback for private hosted zones",
+      ja: "プライベートホストゾーンのパブリック DNS フォールバック",
+    },
+    why: {
+      en: "Split-horizon names missing from the private zone can resolve publicly",
+      ja: "プライベートゾーンにない名前をパブリック DNS で解決できる",
+    },
+    url: `${W}2026/11/route-53-public-dns-fallback/`,
+  },
+  {
+    date: "2026-11-29",
+    family: "hub",
+    title: { en: "VPC SSE connect", ja: "VPC SSE connect" },
+    why: {
+      en: "Plugs a Security Service Edge provider into Transit Gateway or Cloud WAN",
+      ja: "SSE (Security Service Edge) 事業者を Transit Gateway / Cloud WAN に直結",
+    },
+    url: `${W}2026/11/amazon-vpc-sse-connect-ga/`,
+  },
+  {
+    date: "2026-11-30",
+    family: "dx",
+    title: {
+      en: "Interconnect – last mile with AT&T GA",
+      ja: "Interconnect – last mile の AT&T 対応が GA",
+    },
+    why: {
+      en: "Second GA partner after Lumen, US only",
+      ja: "Lumen に続く 2 社目の GA。米国のみ",
+    },
+    url: `${W}2026/11/interconnect-last-mile-ga-att/`,
+  },
+  {
+    date: "2026-12-02",
+    family: "hub",
+    title: { en: "Cloud WAN policy dry run", ja: "Cloud WAN ポリシーのドライラン" },
+    why: {
+      en: "See what a policy change would do before it reaches production",
+      ja: "ポリシー変更の影響を本番適用前に確認できる",
+    },
+    url: `${W}2026/12/aws-cloud-wan-policy-dry-run/`,
+  },
+  {
+    date: "2026-12-04",
+    family: "dx",
+    title: {
+      en: "Interconnect – last mile with Megaport GA",
+      ja: "Interconnect – last mile の Megaport 対応が GA",
+    },
+    why: {
+      en: "Third GA partner; adds a landing in San Jose",
+      ja: "3 社目の GA。San Jose の接続先が加わる",
+    },
+    url: `${W}2026/12/interconnect-last-mile-ga-megaport/`,
+  },
+  {
+    date: "2026-12-09",
+    family: "dx",
+    title: {
+      en: "Direct Connect maintenance BGP communities",
+      ja: "Direct Connect のメンテナンス用 BGP コミュニティ",
+    },
+    why: {
+      en: "Your router can drain a link before planned maintenance starts",
+      ja: "計画メンテの前に自社ルーターが回線から通信を逃がせる",
+    },
+    url: `${W}2026/12/direct-connect-maintenance-bgp/`,
+  },
 ];
 
 /** Month-only dates sort after exact dates in the same month. */

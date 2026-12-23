@@ -86,7 +86,19 @@ The 2026 BGP route visibility page labels 9xxx as "advertised to your router" an
 - These communities are mutually exclusive per prefix and are evaluated **before AS_PATH**.
 - Active/active: put the same community (for example `7224:7200`) on all paths. If one path fails, ECMP continues over the remaining paths regardless of home Region.
 - Active/passive: `7224:7300` on the primary and `7224:7100` on the backup.
-- Not supported inside AWS Cloud WAN (DXGW attachment).
+- Not carried into AWS Cloud WAN: the DXGW removes `7224:*` before the core network sees the route. Standard communities under your own ASN do pass (since 2026-11-12), for Cloud WAN routing policies to act on.
+
+### Private and transit VIF: maintenance signals (AWS sets, since 2026-12-09)
+
+During planned maintenance AWS marks the routes it advertises from the affected endpoint while the BGP session is still up, so you can drain before it drops.
+
+| Signal | Works without configuration? | What to do with it |
+| --- | --- | --- |
+| Three extra ASNs in AS_PATH | Yes, unless your router compares local preference first | Nothing, if you do not set local preference yourself |
+| `7224:2200` | No | Import policy: lower local preference on routes that carry it |
+| `65535:0` (GRACEFUL_SHUTDOWN, RFC 8326) | No | Import policy: set local preference to the lowest value |
+
+The signals steer traffic from your network toward AWS. An active/passive design that sets local preference on your router ignores the AS_PATH signal, so it needs one of the community policies.
 
 ## How AWS chooses a path toward on-prem (private and transit VIFs)
 
@@ -236,3 +248,4 @@ Separately, Site-to-Site VPN added 5 Gbps "Large" tunnels on 2025-11-12, which A
 - <https://repost.aws/knowledge-center/control-routes-direct-connect>
 - <https://repost.aws/knowledge-center/direct-connect-gateway-primary-connection>
 - <https://repost.aws/knowledge-center/vpn-troubleshoot-accelerated-vpn>
+- Maintenance signaling BGP communities (2026-12-09): <https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/>

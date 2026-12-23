@@ -9,7 +9,7 @@ Direct Connect has two billing modes as of September 2026:
 
 Data into AWS over DX is always free. Cross-connect and colocation fees come from the facility operator, not AWS.
 
-_Prices are USD list prices taken from aws.amazon.com/directconnect/pricing on 2026-10-12 (re-checked unchanged on 2026-11-09), and they exclude tax (Japanese Consumption Tax applies to customers with a Japanese billing address). AWS pricing changes. Always check the live page or the AWS Pricing Calculator. Monthly figures assume 730 hours._
+_Prices are USD list prices taken from aws.amazon.com/directconnect/pricing on 2026-10-12 (re-checked unchanged on 2026-12-24), and they exclude tax (Japanese Consumption Tax applies to customers with a Japanese billing address). AWS pricing changes. Always check the live page or the AWS Pricing Calculator. Monthly figures assume 730 hours._
 
 ## What you pay for
 
@@ -82,7 +82,9 @@ Rows are the source AWS Region. Columns are where the DX location is.
 | Asia Pacific (Singapore, Seoul, HK, Taiwan, KL, Bangkok) | 0.0900 | 0.0900 | 0.0420 | 0.0410 | 0.1107 |
 | Asia Pacific (India) | 0.0850 | 0.0850 | 0.1132 | 0.1000 | 0.1100 |
 | Asia Pacific (Australia, Auckland) | 0.1300 | 0.1300 | 0.1132 | 0.1107 | 0.0420 |
-| South America (São Paulo, Mexico) | 0.1500 | 0.1107 | 0.1700 | 0.1700 | 0.1800 |
+| South America (São Paulo, Mexico, Chile) | 0.1500 | 0.1107 | 0.1700 | 0.1700 | 0.1800 |
+
+The South America (Chile) Region (`sa-west-1`) opened in December 2026. The pricing page does not list it yet; its rates come from the Price List API (Direct Connect offer for `sa-west-1`, published 2026-12-10) and match the São Paulo and Mexico row in these columns.
 
 Takeaways:
 
@@ -93,7 +95,7 @@ Takeaways:
 
 ## Japan locations (from the AWS Price List API)
 
-The road map's cost lab works from Tokyo, so it uses the Japan columns above and these rows, read from the AWS Price List API (Direct Connect offer for ap-northeast-1 and ap-northeast-3, published 2026-10-05). Japan locations in the price list: Equinix TY2 (Tokyo), AT Tokyo Chuo, NEC Inzai, Equinix OS1 (Osaka), all billed under Asia Pacific (Tokyo), and KDDI Telehouse Osaka 2, billed under Asia Pacific (Osaka). Pay-as-you-go 100 Gbps SKUs appear at AT Tokyo, NEC Inzai and Telehouse Osaka 2; check the locations page for the speeds a specific site offers today.
+The road map's cost lab works from Tokyo, so it uses the Japan columns above and these rows, read from the AWS Price List API (Direct Connect offer for ap-northeast-1 and ap-northeast-3, published 2026-12-10). Japan locations in the price list: Equinix TY2 (Tokyo), AT Tokyo Chuo, NEC Inzai, Equinix OS1 (Osaka), all billed under Asia Pacific (Tokyo), and KDDI Telehouse Osaka 2, billed under Asia Pacific (Osaka). Pay-as-you-go 100 Gbps SKUs appear at AT Tokyo, NEC Inzai and Telehouse Osaka 2; check the locations page for the speeds a specific site offers today.
 
 | Item | Unit | Price (USD) |
 | --- | --- | --- |

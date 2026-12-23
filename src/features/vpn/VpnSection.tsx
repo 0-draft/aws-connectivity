@@ -105,6 +105,13 @@ const VARIANTS: { title: L; body: L }[] = [
     },
   },
   {
+    title: { en: "Encryption choices", ja: "暗号の選び方" },
+    body: {
+      en: "Today a new connection accepts every algorithm. From 2027-03-01 new ones default to IKEv2, AES256-GCM-16, SHA2-384 and DH group 20 only, so list older algorithms explicitly if your device needs them. Since 2026-11-19 IKEv2 tunnels can also add post-quantum ML-KEM key exchange, if your device supports RFC 9370.",
+      ja: "いまの新規接続は全アルゴリズムを受け付けます。2027-03-01 以降の新規接続は IKEv2・AES256-GCM-16・SHA2-384・DH グループ 20 だけが既定になるので、古い機器に必要な方式は明示的に指定します。2026-11-19 からは、機器が RFC 9370 に対応していれば、IKEv2 トンネルに耐量子の ML-KEM 鍵交換も追加できます。",
+    },
+  },
+  {
     title: { en: "Static or BGP", ja: "静的か BGP か" },
     body: {
       en: "Static needs you to list prefixes (up to 100 static routes on a VGW) and fails over on tunnel state alone. BGP is required for ECMP, Cloud WAN and the Concentrator. BGP limits: 100 prefixes from you to a VGW, 1,000 to a Transit Gateway; exceed them and the session drops.",

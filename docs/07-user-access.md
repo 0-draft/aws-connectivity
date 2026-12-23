@@ -1,6 +1,6 @@
 # User and device access to AWS
 
-This page covers the paths that connect people and their devices (laptops, admin workstations, contractors) to resources in AWS, as opposed to site-to-site paths that connect whole networks. It covers AWS Client VPN, AWS Verified Access, AWS Systems Manager Session Manager, EC2 Instance Connect Endpoint, the "bring the user to AWS" services (Amazon WorkSpaces, Amazon WorkSpaces Applications formerly AppStream 2.0, Amazon WorkSpaces Secure Browser), classic bastion hosts, and how a corporate identity provider (IdP) ties in. Every number was checked against AWS documentation, What's New posts, the AWS Price List API and AWS blogs, verified as of 2026-10-10. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-11-09. Where something could not be verified, the page says so.
+This page covers the paths that connect people and their devices (laptops, admin workstations, contractors) to resources in AWS, as opposed to site-to-site paths that connect whole networks. It covers AWS Client VPN, AWS Verified Access, AWS Systems Manager Session Manager, EC2 Instance Connect Endpoint, the "bring the user to AWS" services (Amazon WorkSpaces, Amazon WorkSpaces Applications formerly AppStream 2.0, Amazon WorkSpaces Secure Browser), classic bastion hosts, and how a corporate identity provider (IdP) ties in. Every number was checked against AWS documentation, What's New posts, the AWS Price List API and AWS blogs, verified as of 2026-10-10. Prices and quotas re-checked against AWS pricing pages, the AWS Price List API and AWS documentation on 2026-12-24, except the quotas of the WorkSpaces services. Where something could not be verified, the page says so.
 
 ## At a glance
 
@@ -288,6 +288,8 @@ flowchart LR
   Q3 -- "no" --> WS
 ```
 
+If the company already uses a Security Service Edge (SSE) provider for remote access, look at Amazon VPC SSE connect (GA 2026-11-29, 29 Regions). The provider authenticates and inspects the user's traffic, and a managed attachment carries it into a Transit Gateway or Cloud WAN, from where it can also reach on-premises over DX or VPN. AWS supplies only the connectivity; the provider's subscription is billed separately. Cisco, Netskope and Versa are GA, Fortinet and Palo Alto Networks are in preview.
+
 ## Launches 2024–2026
 
 | Date | Launch |
@@ -307,6 +309,7 @@ flowchart LR
 | 2026-09-30 | Session Manager pay-per-session (USD 0.05) on hybrid/multicloud nodes |
 | 2026-10-05 | Client VPN device posture assessment (CrowdStrike, Jamf, JumpCloud; Cedar) |
 | 2026-10-29 | WorkSpaces Secure Browser closes to new customers |
+| 2026-11-29 | VPC SSE connect GA (SSE provider attached to Transit Gateway or Cloud WAN) |
 
 ## Common traps
 
@@ -396,3 +399,5 @@ flowchart LR
 - <https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/access-a-bastion-host-by-using-session-manager-and-amazon-ec2-instance-connect.html>
 - <https://aws.amazon.com/blogs/mt/securely-administer-servers-migrated-with-aws-application-migration-service-using-aws-systems-manager-session-manager/>
 - <https://aws.amazon.com/vpc/pricing/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/>
+- <https://docs.aws.amazon.com/network-manager/latest/sse-connect/what-is-sse-connect.html>

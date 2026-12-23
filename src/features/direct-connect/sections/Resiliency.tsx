@@ -375,8 +375,8 @@ const TEST: [string, L][] = [
   [
     "Maintenance",
     {
-      en: "Planned maintenance is announced 14 days ahead (reminders at 7 and 1 days) with a window of typically 4 hours (AWS may extend it with a new notice); emergency work usually has a 2-hour window. AWS never schedules planned work that takes down all your redundant connections at once.",
-      ja: "計画メンテは 14 日前に通知 (7 日前・1 日前にリマインド)、通常 4 時間枠 (延長時は別途通知)。緊急メンテは通常 2 時間枠。冗長接続すべてを同時に落とす計画メンテは組まれません。",
+      en: "Planned maintenance is announced 14 days ahead (reminders at 7 and 1 days) with a window of typically 4 hours (AWS may extend it with a new notice); emergency work usually has a 2-hour window. AWS never schedules planned work that takes down all your redundant connections at once. Since 2026-12-09 it tags routes from the affected endpoint with 7224:2200 and 65535:0; if your router sets local preference, add an import policy that acts on them.",
+      ja: "計画メンテは 14 日前に通知 (7 日前・1 日前にリマインド)、通常 4 時間枠 (延長時は別途通知)。緊急メンテは通常 2 時間枠。冗長接続すべてを同時に落とす計画メンテは組まれません。2026-12-09 からは対象エンドポイントの経路に 7224:2200 と 65535:0 が付くので、自社ルーターでローカルプリファレンスを設定しているなら、これに反応するインポートポリシーを入れておきます。",
     },
   ],
 ];
