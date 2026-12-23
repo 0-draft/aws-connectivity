@@ -11,7 +11,7 @@ _Last verified: 2026-10-12._
 | Private VIF to VGW | One VPC in the same Region as the DX location | 1 VPC per VIF |
 | Private VIF to DX gateway to VGWs | Up to 20 VPCs (VGWs) in any Regions and accounts, no transitive routing | 20 VGWs per DXGW. 30 private or transit VIFs per DXGW. |
 | Transit VIF to DX gateway to TGW | Many VPCs through TGW, transitive routing, Private IP VPN | 6 TGWs per DXGW. 4 transit VIFs per dedicated connection. 200 prefixes per TGW advertised to on-premises. |
-| Transit VIF to DX gateway to Cloud WAN | Global, policy-driven WAN with segments (since 2024-11-25) | 5,000 prefixes advertised to on-premises. DX communities are not supported inside Cloud WAN. |
+| Transit VIF to DX gateway to Cloud WAN | Global, policy-driven WAN with segments (since 2024-11-25) | 5,000 prefixes advertised to on-premises. Communities under your own ASN pass through Cloud WAN since 2026-11-12; `7224:*` is stripped. |
 | Public VIF | AWS public endpoints (S3, public APIs, VPN endpoints) over DX | 1,000 routes per session |
 | SiteLink | Site-to-site traffic between DX locations without going through a Region | $0.50 per VIF-hour plus per-GB |
 
