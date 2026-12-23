@@ -52,8 +52,8 @@ export default defineConfig(
     },
   },
   {
-    // Plain JS configs have no type information to lint against.
-    files: ["*.config.js"],
+    // Plain JS has no type information to lint against.
+    files: ["*.config.js", "scripts/*.mjs"],
     languageOptions: { globals: globals.node },
     extends: [tseslint.configs.disableTypeChecked],
   },
