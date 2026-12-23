@@ -126,8 +126,8 @@ export function EdgeSection() {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             <li>
               {t({
-                en: "GA 2026-04-13 with Lumen; AT&T in gated preview from 2026-06-30",
-                ja: "2026-04-13 に Lumen で GA。AT&T は 2026-06-30 から限定プレビュー",
+                en: "GA with Lumen (2026-04-13), AT&T (2026-11-30) and Megaport (2026-12-04); Equinix in preview",
+                ja: "Lumen (2026-04-13)、AT&T (2026-11-30)、Megaport (2026-12-04) で GA。Equinix はプレビュー",
               })}
             </li>
             <li>
@@ -157,8 +157,8 @@ export function EdgeSection() {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             <li>
               {t({
-                en: "GA 2026-04-14 with Google Cloud; OCI GA 2026-07-29 (us-east-1); Azure preview 2026-08",
-                ja: "2026-04-14 に Google Cloud で GA。OCI は 2026-07-29 に GA (us-east-1)、Azure は 2026-08 にプレビュー",
+                en: "GA with Google Cloud (2026-04-14), OCI (2026-07-29, us-east-1) and Azure (2026-11-17, three Regions)",
+                ja: "Google Cloud (2026-04-14)、OCI (2026-07-29、us-east-1)、Azure (2026-11-17、3 リージョン) で GA",
               })}
             </li>
             <li>
@@ -176,8 +176,8 @@ export function EdgeSection() {
             <li>
               <b>
                 {t({
-                  en: "No Tokyo (ap-northeast-1) pairing listed",
-                  ja: "東京 (ap-northeast-1) のペアリングは未掲載",
+                  en: "Tokyo (ap-northeast-1) pairs with Google Cloud only, not Azure or OCI",
+                  ja: "東京 (ap-northeast-1) のペアは Google Cloud のみ。Azure と OCI はなし",
                 })}
               </b>
             </li>

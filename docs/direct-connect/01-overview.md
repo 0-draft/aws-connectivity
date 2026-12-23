@@ -99,8 +99,8 @@ Buildings that together form one Direct Connect location (for example Equinix DC
 | Undated (current docs) | MACsec documented for 400 Gbps dedicated connections (GCM-AES-XPN-256); the 400G launch post of 2024-07-01 did not mention MACsec, and the locations page now marks all 400G sites with (M) | Connection |
 | 2025-07 | MACsec extended to partner-owned interconnects at 100+ PoPs | Connection |
 | 2025 to 2026 | Steady location growth: e.g. Barcelona (2025-08), Auckland, Nairobi, Madrid MAD3 (2025-09), Hanoi (2025-12, first in Vietnam), Sydney SY5 (2026-03); 100G expansions in Chennai, Kansas City, Makati, Auckland, Lima, Manchester, Bangalore | Locations |
-| 2025-11 | AWS Interconnect - last mile (Lumen) gated preview; GA 2026-04; AT&T gated preview 2026-06 | Adjacent product |
-| 2025-11 | AWS Interconnect - multicloud preview; GA 2026-04-13; free 500 Mbps tier 2026-05 | Adjacent product |
+| 2025-11 | AWS Interconnect - last mile (Lumen) gated preview; GA 2026-04; AT&T GA 2026-11-30; Megaport GA 2026-12-04 | Adjacent product |
+| 2025-11 | AWS Interconnect - multicloud preview; GA 2026-04-13; free 500 Mbps tier 2026-05; OCI GA 2026-07; Azure GA 2026-11-17 | Adjacent product |
 | 2025-12 | Resilience testing of DX BGP failover with AWS Fault Injection Service | Operations |
 | 2026-03 | AWS CloudFormation support for DX resources (connections, VIFs, DX gateways, LAGs) | Operations |
 | 2026-06 | VIF Rate Limiters on dedicated connections (up to 10 per connection, 50 Mbps to 1.6 Tbps) | Connection / VIF |

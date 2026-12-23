@@ -155,7 +155,7 @@ AWS Interconnect is a managed-connectivity product family built on Direct Connec
 
 ```mermaid
 flowchart LR
-  OFF["Branch / DC (US)"] -- "Lumen or AT&T access, MACsec on by default" --> LM["Interconnect - last mile"]
+  OFF["Branch / DC (US)"] -- "Lumen, AT&T or Megaport access, MACsec on by default" --> LM["Interconnect - last mile"]
   LM --> DXGW["Direct Connect gateway"]
   OCSP["Google Cloud / Azure / OCI"] --> MC["Interconnect - multicloud"]
   MC --> DXGW
@@ -172,10 +172,15 @@ flowchart LR
 | 2026-04/05 | OCI preview (us-east-1) |
 | 2026-07-29 | OCI GA (us-east-1) |
 | 2026-08 | Microsoft Azure preview (us-east-1, us-west-1, eu-central-1, ap-southeast-2) |
+| 2026-11-17 | Azure GA (us-east-1, eu-central-1, ap-southeast-2) |
 
-Google Cloud Region pairs at time of checking: us-east-1, us-west-1, us-west-2, eu-west-2, eu-central-1, eu-north-1, ap-southeast-1, ap-southeast-2. **No ap-northeast-1 (Tokyo) pairing is listed.**
+Region pairs on the availability page as of 2026-12-24:
 
-Price example (us-east-1, Price List API): 1 Gbps Tier 1 $1.37/h, Tier 5 $9.59/h; 10 Gbps Tier 1 $12.33/h; 100 Gbps Tier 1 $116.44/h; 500 Mbps Tier 1 $0.00/h. The other cloud bills its own side separately.
+- **Google Cloud**: us-east-1, us-west-1, us-west-2, eu-west-2, eu-central-1, eu-north-1, **ap-northeast-1 (Tokyo, paired with asia-northeast1)**, ap-southeast-1, ap-southeast-2.
+- **Azure**: us-east-1 (eastus), eu-central-1 (germanywestcentral), ap-southeast-2 (australiaeast). No Tokyo pair.
+- **OCI**: us-east-1 (us-ashburn-1). No Tokyo pair.
+
+Price example (us-east-1, Price List API; the Tokyo rates for Google Cloud are the same): 1 Gbps Tier 1 $1.37/h, Tier 5 $9.59/h; 10 Gbps Tier 1 $12.33/h; 100 Gbps Tier 1 $116.44/h; 500 Mbps Tier 1 $0.00/h. The other cloud bills its own side separately.
 
 ### Interconnect - last mile
 
@@ -184,8 +189,13 @@ Price example (us-east-1, Price List API): 1 Gbps Tier 1 $1.37/h, Tier 5 $9.59/h
 | 2025-11-30 | Gated preview with Lumen (US) |
 | 2026-04-13 | GA with Lumen |
 | 2026-06-30 | AT&T added as gated preview (US) |
+| 2026-11-04 | Equinix preview (1 Gbps only, no AWS charge during the preview) |
+| 2026-11-05 | Northern Virginia metro added; New York was the first |
+| 2026-11-30 | AT&T GA |
+| 2026-12-04 | Megaport GA |
+| 2026-12-18 | Partner discovery: look up which partners can serve an address (Megaport results only at launch) |
 
-You pick Region, bandwidth (1–100 Gbps, scalable in the console), Direct Connect gateway and partner subscriber ID; AWS returns an activation key and the partner side is pre-provisioned with BGP, VLAN and ASN automated. MACsec is enabled by default between the DX and partner devices. Availability: Lumen in us-east-1 (New Jersey sites), reachable from anywhere in the continental US via the Lumen fabric, able to reach any AWS Region. **Not available in Japan as of 2026-10-10.**
+You pick Region, bandwidth (1–100 Gbps, scalable in the console), Direct Connect gateway and partner subscriber ID; AWS returns an activation key and the partner side is pre-provisioned with BGP, VLAN and ASN automated. MACsec is enabled by default between the DX and partner devices. Availability: Lumen in us-east-1 (New York and Northern Virginia metros), AT&T in us-east-1 (Northern Virginia), Megaport in us-east-1 (Northern Virginia) and us-west-1 (San Jose), and Equinix in preview in the same two metros as Megaport. Through a Direct Connect gateway the connection can reach any AWS Region. **Not available in Japan as of 2026-12-24.**
 
 ### Classic partner last mile
 
@@ -202,7 +212,7 @@ Outside the Interconnect product, the "last mile" is still a Direct Connect Deli
 - **FSx File Gateway in new designs.** Not orderable by new customers since 2024-10-28.
 - **DataSync VPC endpoint ≠ free data plane.** Only control traffic is billed by PrivateLink, but DX/internet DTO still applies when copying out of AWS, and the agent still needs TCP 1024–1064 and 443 to the right IPs.
 - **Storage Gateway endpoint with Private DNS enabled.** Activation guidance says to leave it disabled; enabling it is a common activation failure.
-- **Interconnect free tier is not a Tokyo option today.** The free 500 Mbps multicloud tier exists only where a CSP pairing exists; none is listed for ap-northeast-1.
+- **The Interconnect free tier in Tokyo is Google Cloud only.** The free 500 Mbps multicloud tier exists only where a CSP pairing exists; ap-northeast-1 is paired with Google Cloud (asia-northeast1), not with Azure or OCI.
 - **"Interconnect - last mile is just a hosted connection."** It is a separate product with its own hourly pricing and no per-GB charge, sold only via participating partners (US only so far).
 
 ## Sources
@@ -273,3 +283,9 @@ Outside the Interconnect product, the "last mile" is still a Direct Connect Deli
 - <https://aws.amazon.com/about-aws/whats-new/2026/06/aws-announces-AWS-interconnect-last-mile-ATT-gated-preview/>
 - <https://aws.amazon.com/about-aws/whats-new/2025/07/aws-direct-connect-extends-macsec-support-partner-interconnects/>
 - AWS Price List API (Tokyo offer files for AWSDataSync, AWSTransfer, AWSDirectConnect; us-east-1 AWSInterconnect), fetched 2026-10-10: <https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-preview-equinix/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-northern-virginia/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-discovery/>
