@@ -1,6 +1,6 @@
 # Timeline of AWS hybrid networking, 2009–2026
 
-This page lists the launches that changed how a corporate network can reach AWS. It starts with Amazon VPC and its IPsec VPN in 2009 and runs through the 2025–2026 wave (large VPN tunnels, VPN Concentrator, AWS Interconnect, Client VPN on Transit Gateway, Direct Connect flat-rate pricing). Verified as of 2026-10-10; launches re-checked through 2026-11-09. Each entry links to the AWS What's New post or, where that post could not be found, to the AWS blog or doc that records the date. Dates are the posted date when it was confirmed. `YYYY-MM` means only the month was confirmed (from the What's New URL path). Regional expansions are left out unless they changed what was possible.
+This page lists the launches that changed how a corporate network can reach AWS. It starts with Amazon VPC and its IPsec VPN in 2009 and runs through the 2025–2026 wave (large VPN tunnels, VPN Concentrator, AWS Interconnect, Client VPN on Transit Gateway, Direct Connect flat-rate pricing). Verified as of 2026-10-10; launches re-checked through 2026-12-24. Each entry links to the AWS What's New post or, where that post could not be found, to the AWS blog or doc that records the date. Dates are the posted date when it was confirmed. `YYYY-MM` means only the month was confirmed (from the What's New URL path). Regional expansions are left out unless they changed what was possible.
 
 ## Eras at a glance
 
@@ -12,7 +12,7 @@ timeline
   2018-2019 : Transit Gateway : Route 53 Resolver : Client VPN : Session Manager : DX on TGW : Accelerated VPN : Outposts
   2020-2022 : GWLB : TGW Connect (SD-WAN) : MACsec : SiteLink : Private IP VPN : Cloud WAN
   2023-2024 : Verified Access : VPC Lattice : 400G DX : Cloud WAN service insertion : Cloud WAN + DX : PrivateLink to VPC resources : VPC Block Public Access
-  2025-2026 : 5 Gbps VPN tunnels : VPN Concentrator : AWS Interconnect : Client VPN on TGW : TGW policy-based routing : DX flat-rate pricing
+  2025-2026 : 5 Gbps VPN tunnels : VPN Concentrator : AWS Interconnect : Client VPN on TGW : TGW policy-based routing : DX flat-rate pricing : Post-quantum VPN : GWLB attachment on TGW
 ```
 
 ## Full timeline
@@ -95,6 +95,21 @@ timeline
 | 2026-09-18 | PrivateLink tunnel endpoints | A consumer reaches a whole shared CIDR range (including on-premises) through one endpoint | <https://aws.amazon.com/about-aws/whats-new/2026/9/privatelink-tunnel-endpoint/> |
 | 2026-10-05 | Client VPN device posture assessment (CrowdStrike, Jamf, JumpCloud) | Posture checks move into network VPN | <https://aws.amazon.com/about-aws/whats-new/2026/10/aws-client-vpn-device-posture/> |
 | 2026-10-23 | Transit Gateway and Cloud WAN 1:1 NAT | Overlapping networks talk through the hub without renumbering or NAT appliances | <https://aws.amazon.com/about-aws/whats-new/2026/10/aws-transit-gateway-cloud-wan-1-1-nat/> |
+| 2026-11-09 | Several Route 53 Profiles per VPC | A central networking Profile and a team's own can apply to the same VPC | <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-profiles-multiple-per-vpc/> |
+| 2026-11-11 | Cloud WAN Flow Logs | One view of traffic between VPCs, Regions and on-prem | <https://aws.amazon.com/about-aws/whats-new/2026/11/aws-cloud-wan-flow-logs/> |
+| 2026-11-12 | BGP communities on Cloud WAN Direct Connect attachments | Tags set on-prem can drive Cloud WAN routing policy | <https://aws.amazon.com/about-aws/whats-new/2026/11/cloud-wan-bgp-community-directconnect/> |
+| 2026-11-17 | Interconnect – multicloud with Azure GA | Google Cloud, OCI and Azure are now all GA | <https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/> |
+| 2026-11-17 | Transit Gateway attachment for Gateway Load Balancer | Third-party firewalls without an inspection VPC attachment | <https://aws.amazon.com/about-aws/whats-new/2026/11/transit-gateway-gwlb-integration/> |
+| 2026-11-17 | Multipath Resilience with a 99.999% SLA | Duplicates cross-Region packets over several backbone paths; not in Tokyo yet | <https://aws.amazon.com/about-aws/whats-new/2026/11/vpc-tgw-cloudwan-99999-sla/> |
+| 2026-11-17 | Global Resolver over Cloud WAN | One private resolver IP for on-prem, served from several Regions | <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-global-resolver-cloud-wan/> |
+| 2026-11-19 | Post-quantum key exchange for Site-to-Site VPN | ML-KEM on IKEv2 tunnels protects traffic recorded today | <https://aws.amazon.com/about-aws/whats-new/2026/11/site-to-site-vpn-post-quantum/> |
+| 2026-11-19 | Route 53 health checks for private endpoints | DNS failover for private and on-prem targets without CloudWatch workarounds | <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-private-endpoint-health-checks/> |
+| 2026-11-20 | Public DNS fallback for private hosted zones | Split-horizon names missing from the private zone can resolve publicly | <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-public-dns-fallback/> |
+| 2026-11-29 | VPC SSE connect | Plugs a Security Service Edge provider into Transit Gateway or Cloud WAN | <https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/> |
+| 2026-11-30 | Interconnect – last mile with AT&T GA | Second GA partner after Lumen, US only | <https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/> |
+| 2026-12-02 | Cloud WAN policy dry run | See what a policy change would do before it reaches production | <https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/> |
+| 2026-12-04 | Interconnect – last mile with Megaport GA | Third GA partner; adds a landing in San Jose | <https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/> |
+| 2026-12-09 | Direct Connect maintenance BGP communities | Your router can drain a link before planned maintenance starts | <https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/> |
 
 ## Availability changes worth knowing
 

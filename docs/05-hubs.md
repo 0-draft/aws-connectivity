@@ -81,7 +81,7 @@ A TGW is a Regional layer 3 router. Attachments are both sources and destination
 | Peering (intra- or inter-Region, or to a Cloud WAN CNE) | Static routes only | One peering between any two TGWs. No ECMP. Unique ASNs recommended |
 | Network function: AWS Network Firewall (2025-06/07) | Static routes only | AWS-managed firewall endpoints in a service-owned VPC; appliance mode on automatically |
 | Network function: Gateway Load Balancer (2026-11-17) | Static routes only | Connects to a GWLB endpoint service, which can be in another account. TGW creates one endpoint per AZ you pick, so no inspection VPC attachment. One attachment per TGW and endpoint service. Encryption Support must be off on the TGW |
-| SSE connect (2026-11-29) | From the SSE provider | Brings a Security Service Edge provider (Cisco, Netskope, Versa; Fortinet and Palo Alto in preview) into the TGW or Cloud WAN |
+| SSE connect (2026-11-29) | Propagated: default routes and the provider's SNAT ranges | Brings a Security Service Edge provider (Cisco, Netskope, Versa; Fortinet and Palo Alto in preview) into the TGW or Cloud WAN |
 
 ### Route tables, associations and propagations
 
