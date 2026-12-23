@@ -92,6 +92,7 @@ The 400G sites listed on the locations page are all in the United States: CoreSi
 | 2026-04 | Datacom Orbit DH6, Auckland (100G expansion) | 100G with MACsec |
 | 2026-07 | Cirion, Lima, Peru (100G expansion, first 100G/MACsec in Peru) | 100G with MACsec |
 | 2026-10 | Equinix MA3, Manchester ([100G expansion](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-direct-connect-100g-manchester/)); Netmagic DC2, Bangalore ([100G expansion](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-direct-connect-100g-bangalore/)) | Manchester 10G, 100G with MACsec; Bangalore 100G |
+| 2026-12 | [Edged, Columbus](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/) (second in Ohio); [Scala Huechuraba, Santiago](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/) (second in Chile); [Digital Realty PAR7, Paris](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris) (100G expansion) | 10G, 100G with MACsec |
 
 ## Connectivity options to reach a location
 

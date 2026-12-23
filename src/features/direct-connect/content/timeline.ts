@@ -249,4 +249,20 @@ export const EVENTS: { date: string; kind: Kind; text: L }[] = [
       ja: "10G / 100G の定額料金とポートペア",
     },
   },
+  {
+    date: "2026-11-12",
+    kind: "routing",
+    text: {
+      en: "Your own BGP communities pass between Direct Connect and Cloud WAN",
+      ja: "自社の BGP コミュニティが Direct Connect と Cloud WAN の間を通るように",
+    },
+  },
+  {
+    date: "2026-12-09",
+    kind: "routing",
+    text: {
+      en: "Maintenance communities (7224:2200, 65535:0) mark routes before planned work",
+      ja: "計画メンテの前に経路へ付くメンテナンス用コミュニティ (7224:2200、65535:0)",
+    },
+  },
 ];

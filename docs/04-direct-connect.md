@@ -106,7 +106,7 @@ A link aggregation group bundles dedicated connections of the same speed on the 
 - Multi-Site SLAs require an Enterprise Support plan, private endpoints in 2+ AZs, and for 99.99% also a Well-Architected Review with an AWS SA.
 - Service credits: 10% / 25% / 100% of port-hour charges, at thresholds 99.0% and 95.0% for the multi-site tiers, and 92.5% and 90.0% for the single tier.
 - Hosted connections and hosted VIFs from partners are not covered by the SLA. Dedicated connections ordered through a partner are covered only if your AWS account owns them.
-- Planned maintenance is announced 14 days ahead and can last up to 4 hours. AWS says it will not take down redundant connections at the same time.
+- Planned maintenance is announced 14 days ahead and can last up to 4 hours. AWS says it will not take down redundant connections at the same time. Since 2026-12-09 it marks routes from the affected endpoint with the `7224:2200` and `65535:0` communities, so a router with a matching import policy can move off it first.
 - Flat-rate billing (2026-09-15) includes a free second port in a "port-pair" on a different device or location, but usable bandwidth stays at one port.
 - Depth: [direct-connect/07-resiliency.md](direct-connect/07-resiliency.md).
 

@@ -163,7 +163,7 @@ Asymmetry happens when the forward and return paths differ. Stateless routing do
 | DX BGP without BFD | Hold timer, default 90 s (minimum 3 s) | DX BGP settings |
 | Site-to-Site VPN BGP | Hold time default 30 s | re:Post VPN BGP troubleshooting |
 | Site-to-Site VPN dead peer detection | Default DPD timeout 40 s (minimum 30 s) | EC2 VPN tunnel options API |
-| DX planned maintenance | Announced 14 days ahead, up to 4-hour window | DX maintenance docs |
+| DX planned maintenance | Announced 14 days ahead, up to 4-hour window; routes tagged `7224:2200` and `65535:0` while traffic drains | DX maintenance docs |
 
 AWS does not publish convergence times for propagation inside a VGW, TGW or Cloud WAN after BGP withdraws a route. Test with the DX failover test (BGP down on a chosen VIF, default 180 minutes, up to 72 hours) or AWS Fault Injection Service BGP disruption (2025-12).
 

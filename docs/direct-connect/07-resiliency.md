@@ -8,7 +8,7 @@ _Last verified: 2026-10-12; SLA re-checked 2026-11-09. SLA text last updated by 
 
 - A single DX connection is a single point of failure: one cross-connect, one AWS device, one location.
 - AWS does planned maintenance on DX devices. It is announced 14 days ahead (reminders at 7 days and 1 day) and runs in a window of up to 4 hours. Emergency maintenance can start right away and usually runs in a 2-hour window. If you have a single connection, your connectivity drops during that window.
-- AWS says it "will never schedule a planned maintenance event that will simultaneously take down your redundant connections". During planned maintenance it also drains traffic off the device being worked on, but only when you have a redundant path to drain onto.
+- AWS says it "will never schedule a planned maintenance event that will simultaneously take down your redundant connections". During planned maintenance it also drains traffic off the device being worked on, but only when you have a redundant path to drain onto. Since 2026-12-09 it also tags the routes it advertises from that device with `7224:2200` and `65535:0`; if your router sets local preference, add an import policy that acts on one of them (see [06-bgp-and-routing.md](06-bgp-and-routing.md)).
 
 ## Lesson from the 2021-09-02 Tokyo event
 

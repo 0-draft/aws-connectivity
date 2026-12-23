@@ -23,7 +23,7 @@ timeline
   2023 : Network Monitor GA for hybrid paths (Dec)
   2024 : 25G hosted (Apr), native 400G (Jul), Cloud WAN native DX attachment (Nov)
   2025 : MACsec on partner interconnects (Jul), 4-byte ASN (Sep), Interconnect multicloud preview (Nov)
-  2026 : BGP metrics (Mar), Interconnect GA (Apr), VIF rate limiters (Jun), route visibility (Jul), prefix controls (Aug), flat-rate pricing (Sep)
+  2026 : BGP metrics (Mar), Interconnect GA (Apr), VIF rate limiters (Jun), route visibility (Jul), prefix controls (Aug), flat-rate pricing (Sep), maintenance communities (Dec)
 ```
 
 ## Detailed timeline
@@ -76,10 +76,14 @@ timeline
 | 2026-08 | Interconnect – multicloud with Microsoft Azure preview | Third cloud partner | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-announces-AWS-interconnect-multicloud-microsoft-azure-preview/) |
 | 2026-08-20 | Inbound prefix controls: up to 1,000 IPv4 and 1,000 IPv6 prefixes per private or transit VIF (was 100) | Removes the 100-route constraint | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-direct-connect-new-prefix-controls/) |
 | 2026-09-15 | Flat-rate pricing for dedicated 10G and 100G with port-pairs and 5 geographic tiers | Predictable bills, with the redundant port included | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/09/aws-direct-connect-announces-flat-rate-pricing/), doc history |
+| 2026-11-12 | BGP communities pass between DX and Cloud WAN | On-prem tags can drive Cloud WAN routing policy | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/11/cloud-wan-bgp-community-directconnect/) |
+| 2026-11-17 | Interconnect – multicloud with Microsoft Azure GA | Third GA cloud partner | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/) |
+| 2026-11-30 / 2026-12-04 | Interconnect – last mile GA with AT&T, then Megaport | Three GA partners, US only | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/), [What's New](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/) |
+| 2026-12-09 | Maintenance signaling communities (`7224:2200`, `65535:0`) | Drain a link before planned maintenance | [What's New](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/) |
 
 ## Location footprint
 
-AWS What's New posts give the running count of DX locations: "over 142" (2025-08), "over 146" (2025-09 to 2025-10), "over 149" (2025-12), and "over 150" (2026-03 to 2026-04). Recent additions include Hanoi (the first in Vietnam, 2025-12) and Sydney SY5 (2026-03). 100G expansions include Kansas City (2025-10), Auckland (2026-04), Lima (2026-07), Manchester and Bangalore (2026-10). Two locations are winding down: per the locations page, GDS No. 3 Shenzhen and Equinix MU1 Munich take no new connections after July 1, 2026 and reach end of support in July 2027. The document history gives the same Shenzhen cutoff as "after June 30, 2026".
+AWS What's New posts give the running count of DX locations: "over 142" (2025-08), "over 146" (2025-09 to 2025-10), "over 149" (2025-12), and "over 150" (2026-03 to 2026-12). Recent additions include Hanoi (the first in Vietnam, 2025-12) and Sydney SY5 (2026-03). 100G expansions include Kansas City (2025-10), Auckland (2026-04), Lima (2026-07), Manchester and Bangalore (2026-10), and Paris PAR7 (2026-12). Two locations are winding down: per the locations page, GDS No. 3 Shenzhen and Equinix MU1 Munich take no new connections after July 1, 2026 and reach end of support in July 2027. The document history gives the same Shenzhen cutoff as "after June 30, 2026".
 
 ## Sources
 
@@ -122,4 +126,10 @@ AWS What's New posts give the running count of DX locations: "over 142" (2025-08
 - Manchester 100G (2026-10-21): <https://aws.amazon.com/about-aws/whats-new/2026/10/aws-direct-connect-100g-manchester/>
 - Bangalore 100G (2026-10-22): <https://aws.amazon.com/about-aws/whats-new/2026/10/aws-direct-connect-100g-bangalore/>
 - Flat-rate pricing (2026-09-15): <https://aws.amazon.com/about-aws/whats-new/2026/09/aws-direct-connect-announces-flat-rate-pricing/>
+- Interconnect with Azure GA (2026-11-17): <https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/>
+- Cloud WAN communities on DX attachments (2026-11-12): <https://aws.amazon.com/about-aws/whats-new/2026/11/cloud-wan-bgp-community-directconnect/>
+- Maintenance BGP communities (2026-12-09): <https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/>
+- Columbus, Edged (2026-12-07): <https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/>
+- Paris PAR7 100G (2026-12-08): <https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris>
+- Santiago, Scala (2026-12-15): <https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/>
 - DX SLA: <https://aws.amazon.com/directconnect/sla/>
