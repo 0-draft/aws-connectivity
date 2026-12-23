@@ -73,7 +73,7 @@ A DXGW is a global, free, control-plane object (AWS describes it as a distribute
 - One DXGW holds either VGW associations, TGW associations, or one Cloud WAN attachment. The modes are mutually exclusive.
 - Allowed prefixes are a filter for VGW associations but the literal advertisement for TGW associations. With a TGW, on-prem receives exactly the listed prefixes, even if no VPC owns them.
 - A DXGW does not transit VPC to VPC or VIF to VIF, except through SiteLink.
-- Cloud WAN gained a native DXGW attachment on 2024-11-25. It does not support allowed prefixes or the DX BGP communities; Cloud WAN Routing Policy (2025-11) is the replacement control.
+- Cloud WAN gained a native DXGW attachment on 2024-11-25. It does not support allowed prefixes; Cloud WAN Routing Policy (2025-11) is the replacement control. Since 2026-11-12 that policy can act on BGP communities under your own ASN, but `7224:*` tags are removed before the route reaches the core network.
 - Depth: [direct-connect/05-direct-connect-gateway.md](direct-connect/05-direct-connect-gateway.md) and [05-hubs.md](05-hubs.md) in this repo.
 
 ## SiteLink

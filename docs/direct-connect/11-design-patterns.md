@@ -51,7 +51,7 @@ flowchart LR
 - Attach DX gateways directly to a Cloud WAN core network (no TGW required). Routes propagate by BGP, segments give isolation, and attachments are controlled by tag policies.
 - Caveats:
   - A DXGW associated with a core network can't also serve VGWs or TGWs.
-  - DX BGP communities are not honored inside Cloud WAN.
+  - `7224:*` communities are removed before the core network. Since 2026-11-12, communities under your own ASN pass and a routing policy can match them.
   - You can't filter the allowed prefixes advertised to on-premises.
   - The DXGW ASN must be outside the core network ASN range.
 
