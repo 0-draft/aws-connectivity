@@ -55,8 +55,8 @@ const BLOCKS: { name: L; where: L; job: L }[] = [
   {
     name: { en: "Route 53 Profile", ja: "Route 53 Profile" },
     where: {
-      en: "One per VPC, shared with AWS RAM",
-      ja: "VPC あたり 1 つ、AWS RAM で共有",
+      en: "Up to two per VPC, shared with AWS RAM",
+      ja: "VPC あたり最大 2 つ、AWS RAM で共有",
     },
     job: {
       en: "Applies zones, rules, DNS Firewall and interface endpoints to many VPCs at once",
@@ -83,8 +83,8 @@ const TRAPS: L[] = [
     ja: "amazonaws.com のシステムルールなしで . や com をオンプレへ転送: AWS サービス名までオンプレで解決される。",
   },
   {
-    en: "Split horizon: a private zone example.com hides the public example.com; anything missing returns NXDOMAIN, not the public answer.",
-    ja: "スプリットホライズン: プライベートゾーン example.com はパブリックの example.com を隠す。ない名前はパブリックの答えでなく NXDOMAIN。",
+    en: "Split horizon: a private zone example.com hides the public example.com; by default anything missing returns NXDOMAIN, not the public answer. Public DNS fallback (2026-11) is opt-in and needs an Advanced hosted zone.",
+    ja: "スプリットホライズン: プライベートゾーン example.com はパブリックの example.com を隠す。ない名前は、既定ではパブリックの答えでなく NXDOMAIN。パブリック DNS へのフォールバック (2026-11) は明示的に有効化が必要で、Advanced ホストゾーン限定。",
   },
   {
     en: "Windows AD: create conditional forwarders per domain (ec2.ap-northeast-1.amazonaws.com, not all of amazonaws.com), list both inbound IPs, and store them in AD so every domain controller forwards the same way.",
@@ -217,8 +217,8 @@ export function DnsSection() {
           <ul className="list-disc space-y-1 pl-5">
             <li>
               {t({
-                en: "Route 53 Profiles (2024-04-22): one bundle of zones, rules, DNS Firewall rule groups and, since 2025-04-28, interface endpoints, applied to many VPCs across accounts in a Region.",
-                ja: "Route 53 Profiles (2024-04-22): ゾーン・ルール・DNS Firewall ルールグループ、2025-04-28 からはインターフェイスエンドポイントもまとめ、リージョン内の多数の VPC・アカウントに適用。",
+                en: "Route 53 Profiles (2024-04-22): one bundle of zones, rules, DNS Firewall rule groups and, since 2025-04-28, interface endpoints, applied to many VPCs across accounts in a Region. A VPC can have two since 2026-11-09, tried in priority order.",
+                ja: "Route 53 Profiles (2024-04-22): ゾーン・ルール・DNS Firewall ルールグループ、2025-04-28 からはインターフェイスエンドポイントもまとめ、リージョン内の多数の VPC・アカウントに適用。2026-11-09 から 1 つの VPC に 2 つまで関連付けでき、優先度順に使われる。",
               })}
             </li>
             <li>
@@ -231,6 +231,18 @@ export function DnsSection() {
               {t({
                 en: "DNS over HTTPS on endpoints, and DNS64 on inbound endpoints since 2026-05-07.",
                 ja: "エンドポイントでの DNS over HTTPS、2026-05-07 からはインバウンドエンドポイントで DNS64 にも対応。",
+              })}
+            </li>
+            <li>
+              {t({
+                en: "Global Resolver over Cloud WAN (2026-11-17): on-prem clients reach one private resolver IP over Direct Connect or VPN, served from several Regions. It can replace per-Region inbound endpoints, but only with Cloud WAN.",
+                ja: "Cloud WAN 経由の Global Resolver (2026-11-17): オンプレから Direct Connect / VPN 越しに、複数リージョンが応答する 1 つのプライベート IP へ問い合わせできる。リージョンごとのインバウンドエンドポイントを置き換えられるが、Cloud WAN が前提。",
+              })}
+            </li>
+            <li>
+              {t({
+                en: "Private endpoint health checks (2026-11-19): Route 53 probes private targets from inside your VPC, including on-prem ones it can reach, to drive failover records.",
+                ja: "プライベートエンドポイントのヘルスチェック (2026-11-19): Route 53 が VPC 内からプライベートな宛先を監視し、フェイルオーバーレコードを切り替える。VPC から届くオンプレの宛先も対象。",
               })}
             </li>
           </ul>

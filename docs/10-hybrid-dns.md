@@ -13,7 +13,7 @@ A private path is useless if the name resolves to the wrong address: an on-prem 
 | Forwarding rule | Associated with VPCs (shareable via RAM) | "Send `corp.example.com` to 10.20.0.53, 10.20.1.53 via outbound endpoint X" |
 | System rule | Associated with VPCs | "Resolve this subdomain locally", overriding a broader forward rule |
 | Delegation rule | Associated with VPCs (2025-06) | Follow NS delegation from a PHZ to on-prem name servers |
-| Route 53 Profile | One per VPC | Bundle of PHZs, rules, DNS Firewall rule groups, interface endpoints and query-log configs applied to many VPCs/accounts |
+| Route 53 Profile | Up to two per VPC (default quota) | Bundle of PHZs, rules, DNS Firewall rule groups, interface endpoints and query-log configs applied to many VPCs/accounts |
 
 The base+2 resolver is the trap behind most hybrid DNS failures: the Hybrid Connectivity whitepaper says it "is not reachable from on-premises networks using VPN or Direct Connect", and the Route 53 guide says forwarding private queries to any VPC CIDR+2 address from on-prem or other VPC DNS servers "is not supported, and can cause unstable results". Inbound endpoints exist to solve exactly that.
 
@@ -50,7 +50,9 @@ Before 2025-06-24, Resolver endpoints did not follow NS delegations for private 
 
 ## Route 53 Profiles and sharing at scale
 
-Profiles (2024-04-22) let one account define DNS configuration once and apply it to up to thousands of VPCs across accounts in the same Region via RAM. Associable resources: PHZs, forwarding and system rules, DNS Firewall rule groups, interface VPC endpoints (since 2025-04-28) and Resolver query logging configurations (since 2025-11). Profile-level settings: DNSSEC validation, reverse DNS lookup for rules, DNS Firewall failure mode. Limits: one Profile per VPC; Profiles are Regional and cannot be shared across Regions; the FAQ says up to 5,000 VPCs per Profile while the AssociateProfile API reference says 1,000 (adjustable) — treat 1,000 as the default quota. Granular IAM for Profile associations arrived 2026-03.
+Profiles (2024-04-22) let one account define DNS configuration once and apply it to up to thousands of VPCs across accounts in the same Region via RAM. Associable resources: PHZs, forwarding and system rules, DNS Firewall rule groups, interface VPC endpoints (since 2025-04-28) and Resolver query logging configurations (since 2025-11). Profile-level settings: DNSSEC validation, reverse DNS lookup for rules, DNS Firewall failure mode. Limits: two Profiles per VPC by default since 2026-11-09 (one before that); Profiles are Regional and cannot be shared across Regions; the FAQ says up to 5,000 VPCs per Profile while the AssociateProfile API reference says 1,000 (adjustable) — treat 1,000 as the default quota. Granular IAM for Profile associations arrived 2026-03.
+
+With more than one Profile on a VPC, each association has a priority (100 to 9900, lower wins). Resolver uses the first Profile in priority order that has a match, even if a later Profile holds a more specific name, and only then compares it with the VPC's own configuration. A typical split is a central networking Profile plus a team's own.
 
 Profiles plus interface endpoints is now the clean answer to "centralized endpoints in a hub VPC": keep private DNS enabled on the hub endpoints, associate them to the Profile, and every spoke VPC (and the inbound endpoint's VPC) resolves the service names to the hub IPs.
 
@@ -163,7 +165,7 @@ On-prem firewalls must allow DNS from the outbound endpoint ENI IPs, not from th
 | UDP QPS per endpoint IP | Up to 10,000; add ENIs above 50% utilisation | Route 53 quotas |
 | QPS per inbound IP with connection tracking or via NLB | Can drop to about 1,500 | Route 53 quotas |
 | Packets to base+2 / 169.254.169.253 per EC2 ENI | 1,024 pps, not adjustable | VPC quotas |
-| Profiles per VPC | 1 | Route 53 Profiles docs |
+| Profiles per VPC | 2 | Route 53 quotas |
 
 The 1,500 figure matters: security group rules that are not "allow all" cause connection tracking, so use broad rules (for example `0.0.0.0/0` UDP/TCP 53 in and out, scoped by NACLs) to stay untracked if you need full throughput.
 
@@ -173,9 +175,11 @@ The 1,500 figure matters: security group rules that are not "allow all" cause co
 
 **Query logging** captures queries originating in chosen VPCs, queries from on-prem through inbound endpoints, queries forwarded through outbound endpoints, and DNS Firewall actions; only uncached queries are logged. Destinations: CloudWatch Logs, S3 or Data Firehose in the same Region. Route 53 itself does not charge for Resolver query logs.
 
-**Resolver on Outposts**: first-generation racks since 2023-07-21 (needs Outpost EC2 capacity, local resolver free, endpoints billed per ENI); second-generation racks GA 2026-09-22, enabled by default on multi-rack, free trial until 2026-12-21 then $0.65 per Outpost rack per hour. DNS Firewall is not available on Outposts and Outposts endpoints are IPv4 only; DoH is not available on Outposts rack.
+**Resolver on Outposts**: first-generation racks since 2023-07-21 (needs Outpost EC2 capacity, local resolver free, endpoints billed per ENI); second-generation racks GA 2026-09-22, enabled by default on multi-rack, $0.65 per Outpost rack per hour (the free trial ended 2026-12-21). Inbound and outbound endpoints on second-generation multi-rack Outposts followed on 2026-12-10. DNS Firewall is not available on Outposts and Outposts endpoints are IPv4 only; DoH is not available on Outposts rack.
 
-**Global Resolver** (preview 2025-11-30, GA 2026-03-09 in 30 Regions) is a different product: an internet-facing anycast resolver for authorized clients anywhere (Do53 with IP allowlists, DoT and DoH with access tokens) that can resolve PHZs and apply DNS Firewall. It is an option for branches without DX/VPN, not a replacement for inbound endpoints on private links.
+**Global Resolver** (preview 2025-11-30, GA 2026-03-09 in 30 Regions) is a different product: an internet-facing anycast resolver for authorized clients anywhere (Do53 with IP allowlists, DoT and DoH with access tokens) that can resolve PHZs and apply DNS Firewall. It is an option for branches without DX/VPN. Since 2026-11-17 it also answers over private connections: attach it to a Cloud WAN segment and on-prem clients reach one privately routable resolver IP over Direct Connect or Site-to-Site VPN, served from two or more Regions with automatic failover ([AWS blog](https://aws.amazon.com/blogs/networking-and-content-delivery/hybrid-dns-with-amazon-route-53-global-resolver-for-private-connections-on-aws-cloud-wan/)). In that design it can replace the per-Region inbound endpoints. It needs Cloud WAN; with a Transit Gateway or VGW alone, inbound endpoints are still the way in.
+
+**Private endpoint health checks** (2026-11-19): Route 53 can now probe private targets over HTTP, HTTPS or TCP from a health check source, a set of ENIs in three AZs of your VPC. On-premises targets that the VPC can reach over DX or VPN are supported, so a failover record in a PHZ can move from an on-prem address to an AWS one (or back) without a CloudWatch alarm in between. The source, health check and DNS records must be in one account, and calculated health checks cannot use them.
 
 **Private API access**: the Route 53 Resolver API (2025-10-31), Profiles API (2025-10) and Route 53 DNS API (2025-11-19, cross-Region endpoints since the API lives in `us-east-1`) can be called through interface endpoints.
 
@@ -192,6 +196,8 @@ The 1,500 figure matters: security group rules that are not "allow all" cause co
 | Route 53 Profiles | $0.75 per hour per account for up to 100 Profile-VPC associations, then $0.0014 per association-hour |
 | Resolver on Outposts (2nd gen) | $0.65 per hour per rack; ENIs $0.125/hour |
 | Delegation, DoH, DNS64 | No additional charge |
+| Advanced hosted zone (needed for public DNS fallback) | $5.00 per zone per month on top of the $0.50 hosted zone charge |
+| Private health check source | $0.125 per AZ-hour (three AZs, so about $274 per month), plus the health checks |
 | Global Resolver (page price, Region not stated) | $5.00/hour for the first two Regions with filtering ($4.50 without), $1.50/hour per extra Region ($0.75 without), $1.50 per million queries beyond 1 billion per month |
 
 Worked example: one inbound and one outbound endpoint, 2 ENIs each, is 4 x 730 x $0.125 = $365/month before queries; 100 million queries a month through them adds $40.
@@ -200,7 +206,7 @@ Worked example: one inbound and one outbound endpoint, 2 ENIs each, is 4 x 730 x
 
 - **Forwarding to base+2 from on-prem**: unsupported; unreachable over VPN/DX. Use inbound endpoint IPs.
 - **Forwarder points at an inbound endpoint in the wrong VPC**: answers reflect only PHZs and endpoint zones associated with *that* VPC; associate the PHZ (or Profile) with the inbound endpoint's VPC.
-- **Split-horizon on the same name**: a PHZ `example.com` shadows the public `example.com` for associated VPCs; anything missing from the PHZ returns NXDOMAIN, not the public answer.
+- **Split-horizon on the same name**: a PHZ `example.com` shadows the public `example.com` for associated VPCs; by default anything missing from the PHZ returns NXDOMAIN, not the public answer. Public DNS fallback (2026-11-20, opt-in, Advanced hosted zones only) retries such names in public DNS, but only on NXDOMAIN: a name that exists with another record type, the zone apex, wildcard matches and delegated subdomains never fall back.
 - **Forwarding loops**: on-prem forwards `aws.corp.example.com` to the inbound endpoint while a VPC rule forwards `corp.example.com` (or `.`) to on-prem without a more specific system rule for `aws.corp.example.com`, so queries bounce until timeout. Add a system rule for the AWS-hosted subdomain.
 - **Rule beats PHZ**: a forwarding rule for the same domain as a PHZ wins, silently sending the query on-prem.
 - **Forwarding `.` or `com` to on-prem**: add a system rule for `amazonaws.com`, or EC2/S3 names resolve on-prem (slower, costs per query, and may return public IPs).
@@ -254,6 +260,14 @@ Worked example: one inbound and one outbound endpoint, 2 ENIs each, is 4 x 730 x
 - <https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-route-53-resolver-ipv6/>
 - <https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-route-53-resolver-aws-outposts-rack/>
 - <https://aws.amazon.com/about-aws/whats-new/2026/09/route-53-resolver-gen2-outposts/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-profiles-multiple-per-vpc/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-global-resolver-cloud-wan/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-private-endpoint-health-checks/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-public-dns-fallback/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-offers-advanced-hosted-zones/>
+- <https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/>
+- <https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-private-endpoints.html>
+- <https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/gr-how-it-works.html>
 - <https://aws.amazon.com/route53/pricing/>
 - <https://aws.amazon.com/route53/faqs/>
 - <https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRoute53/current/ap-northeast-1/index.csv>
