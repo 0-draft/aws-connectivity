@@ -15,8 +15,8 @@ import { DX_AS_OF } from "./asOf";
  *   https://aws.amazon.com/directconnect/pricing/flat-rate/ and
  *   https://docs.aws.amazon.com/directconnect/latest/PricingGuide/pricing-flat-rate.html
  *
- * Both pages were re-checked on 2026-12-24 (Price List API publication
- * 2026-12-10); no DX or road-map price changed.
+ * Both pages were re-checked on 2026-12-24 (Direct Connect offer published
+ * 2026-12-10). No existing DX price changed; the Chile Region was added.
  */
 
 export const HOURS_PER_MONTH = 730;
