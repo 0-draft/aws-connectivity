@@ -1,6 +1,6 @@
 # Hybrid DNS: Route 53 VPC Resolver, endpoints, rules and Profiles
 
-A private path is useless if the name resolves to the wrong address: an on-prem host that resolves `s3.ap-northeast-1.amazonaws.com` to a public IP will ignore your interface endpoint, and an EC2 instance that cannot resolve `corp.example.com` will never use your Direct Connect. This page covers Route 53 VPC Resolver (renamed from "Route 53 Resolver" in November 2025), inbound and outbound Resolver endpoints, forwarding/system/delegation rules, sharing via AWS RAM and Route 53 Profiles, private hosted zones, DNS Firewall, query logging, Resolver on Outposts, DNS over HTTPS, and the newer Global Resolver. Verified as of 2026-10-10 against Route 53 documentation, What's New posts, AWS blogs and the AWS Price List API. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-11-09. Prices are USD for Asia Pacific (Tokyo) unless stated.
+A private path is useless if the name resolves to the wrong address: an on-prem host that resolves `s3.ap-northeast-1.amazonaws.com` to a public IP will ignore your interface endpoint, and an EC2 instance that cannot resolve `corp.example.com` will never use your Direct Connect. This page covers Route 53 VPC Resolver (renamed from "Route 53 Resolver" in November 2025), inbound and outbound Resolver endpoints, forwarding/system/delegation rules, sharing via AWS RAM and Route 53 Profiles, private hosted zones, DNS Firewall, query logging, Resolver on Outposts, DNS over HTTPS, and the newer Global Resolver. Verified as of 2026-10-10 against Route 53 documentation, What's New posts, AWS blogs and the AWS Price List API. Prices and quotas re-checked against the AWS Price List API and AWS documentation on 2026-12-24. Prices are USD for Asia Pacific (Tokyo) unless stated.
 
 ## The building blocks
 
@@ -183,7 +183,7 @@ The 1,500 figure matters: security group rules that are not "allow all" cause co
 
 **Private API access**: the Route 53 Resolver API (2025-10-31), Profiles API (2025-10) and Route 53 DNS API (2025-11-19, cross-Region endpoints since the API lives in `us-east-1`) can be called through interface endpoints.
 
-## Pricing (Tokyo, AWS Price List API, AmazonRoute53 offer published 2026-09-11)
+## Pricing (Tokyo, AWS Price List API, AmazonRoute53 offer published 2026-12-10)
 
 | Item | Price |
 | --- | --- |
