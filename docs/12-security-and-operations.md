@@ -9,7 +9,7 @@ Prices are list on-demand USD, exclude tax, partner/carrier/colocation fees, and
 | Path | Encrypted by AWS by default? | Options | Notes |
 | --- | --- | --- | --- |
 | Internet to public endpoints | No (transport is the internet) | TLS (HTTPS to AWS APIs, your own TLS) | Everything is up to the application layer |
-| Site-to-Site VPN (internet) | Yes, IPsec | IKEv1/IKEv2, AES-128/256, GCM options | Tunnel options are covered on the VPN page of this repo |
+| Site-to-Site VPN (internet) | Yes, IPsec | IKEv1/IKEv2, AES-128/256, GCM options; ML-KEM post-quantum key exchange on IKEv2 (2026-11) | Tunnel options are covered on the VPN page of this repo |
 | Accelerated VPN | Yes, IPsec | Same as VPN | Rides Global Accelerator edge |
 | Client VPN | Yes, TLS (OpenVPN-based) | Mutual cert, AD, SAML | Per-user path |
 | Direct Connect (any VIF) | **No** | MACsec (L2, hop by hop), IPsec VPN over DX, TLS | DX is private, not encrypted |
