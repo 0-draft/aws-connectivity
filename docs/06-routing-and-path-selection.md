@@ -117,7 +117,7 @@ Documented order at each CNE (cloudwan-route-evaluation page):
 
 ECMP on Cloud WAN: equal BGP VPN routes are spread across tunnels when the core network policy's `vpn-ecmp-support` is true (the default), and Connect peers and Connect attachments are spread too. Static VPNs cannot attach, and AWS documents no ECMP across DX gateway attachments.
 
-The key difference from TGW: Cloud WAN compares AS_PATH and MED before attachment type, so a VPN route with a shorter AS_PATH beats a DX route. TGW compares attachment type first, so DX beats VPN regardless of AS_PATH. Cloud WAN Routing Policy (2025-11) can set local preference, AS_PATH and MED to override this, but it does not apply to network function groups, and DX attachments ignore BGP communities.
+The key difference from TGW: Cloud WAN compares AS_PATH and MED before attachment type, so a VPN route with a shorter AS_PATH beats a DX route. TGW compares attachment type first, so DX beats VPN regardless of AS_PATH. Cloud WAN Routing Policy (2025-11) can set local preference, AS_PATH and MED to override this, but it does not apply to network function groups, and it never sees `7224:*` communities from DX attachments (communities under your own ASN pass since 2026-11-12).
 
 ## Direct Connect: AWS choosing among VIFs
 
