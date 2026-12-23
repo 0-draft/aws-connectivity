@@ -86,7 +86,7 @@ The 2026 BGP route visibility page labels 9xxx as "advertised to your router" an
 - These communities are mutually exclusive per prefix and are evaluated **before AS_PATH**.
 - Active/active: put the same community (for example `7224:7200`) on all paths. If one path fails, ECMP continues over the remaining paths regardless of home Region.
 - Active/passive: `7224:7300` on the primary and `7224:7100` on the backup.
-- Not supported inside AWS Cloud WAN (DXGW attachment).
+- Not carried into AWS Cloud WAN: the DXGW removes `7224:*` before the core network sees the route. Standard communities under your own ASN do pass (since 2026-11-12), for Cloud WAN routing policies to act on.
 
 ## How AWS chooses a path toward on-prem (private and transit VIFs)
 

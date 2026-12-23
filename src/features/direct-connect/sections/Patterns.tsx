@@ -58,8 +58,8 @@ const ATTACH: Record<Plan["attach"], L> = {
     ja: "トランジット VIF → DXGW → Transit Gateway (許可されたプレフィックスは集約、TGW あたり 200 まで)",
   },
   cloudwan: {
-    en: "Transit VIF → DX gateway → Cloud WAN core network (segments, no DX communities)",
-    ja: "トランジット VIF → DXGW → Cloud WAN コアネットワーク (セグメント、DX コミュニティ非対応)",
+    en: "Transit VIF → DX gateway → Cloud WAN core network (segments, no 7224:* communities)",
+    ja: "トランジット VIF → DXGW → Cloud WAN コアネットワーク (セグメント、7224:* コミュニティ非対応)",
   },
 };
 

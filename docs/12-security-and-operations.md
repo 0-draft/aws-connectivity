@@ -93,7 +93,7 @@ flowchart LR
 | Tool | Sees | Hybrid relevance | Tokyo price |
 | --- | --- | --- | --- |
 | VPC Flow Logs | Per-ENI flows; `pkt-srcaddr` / `pkt-dstaddr` show original IPs | Shows traffic to and from on-prem at the VPC edge | Vended logs to CloudWatch Logs $0.76/GB first 10 TB |
-| Transit Gateway Flow Logs (2022) | Per TGW or per attachment; fields `packets-lost-no-route`, `packets-lost-blackhole`, `packets-lost-mtu-exceeded` and a TTL-expiry loss counter | Best tool for VPN/DX attachment drops | Vended log rates |
+| Transit Gateway Flow Logs (2022); Cloud WAN Flow Logs (2026-11) | Per TGW or per attachment; fields `packets-lost-no-route`, `packets-lost-blackhole`, `packets-lost-mtu-exceeded` and a TTL-expiry loss counter; since 2026-12-15 also NAT-translated addresses, packets dropped for lack of a matching policy rule, and the context sent to a firewall. Cloud WAN: per core network, edge or attachment | Best tool for VPN/DX attachment drops | Vended log rates |
 | Reachability Analyzer | Static config analysis, hop by hop | Sources/destinations can be TGW, TGW attachment, VGW, IGW, ENI, endpoints, peering; IP destinations allowed; same Region; cannot see inside on-prem | $0.10 per analysis |
 | Network Access Analyzer | Finds paths that match a scope | VGW/IGW only at the start or end of a path; no TGW peering to other Regions/accounts | $0.002 per ENI analyzed |
 | Network Manager Route Analyzer | TGW route tables only (not VPC route tables, SGs, NACLs, or customer devices) | Checks TGW routing toward VPN/DX attachments | Free |

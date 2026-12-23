@@ -90,8 +90,8 @@ const MODES: Record<Mode, { vif: L; targets: string[]; note: L }> = {
     vif: { en: "transit VIF", ja: "トランジット VIF" },
     targets: ["CNE · us-west-2", "CNE · ap-southeast-2", "segment: prod"],
     note: {
-      en: "Native Cloud WAN attachment (GA 2024-11-25): one core network, one segment, managed from Network Manager. No allowed-prefix lists, no DX communities, no static routes; AS_PATH is preserved; up to 5,000 prefixes toward on-premises.",
-      ja: "Cloud WAN ネイティブ接続 (2024-11-25 GA): コアネットワーク 1 つ・セグメント 1 つ、Network Manager から管理。許可されたプレフィックスリスト・DX コミュニティ・静的ルートは非対応、AS_PATH は保持、オンプレ向け最大 5,000 プレフィックス。",
+      en: "Native Cloud WAN attachment (GA 2024-11-25): one core network, one segment, managed from Network Manager. No allowed-prefix lists, no static routes; communities under your own ASN pass since 2026-11-12, 7224:* do not; AS_PATH is preserved; up to 5,000 prefixes toward on-premises.",
+      ja: "Cloud WAN ネイティブ接続 (2024-11-25 GA): コアネットワーク 1 つ・セグメント 1 つ、Network Manager から管理。許可されたプレフィックスリストと静的ルートは非対応。自社 ASN のコミュニティは 2026-11-12 から通り、7224:* は通らない。AS_PATH は保持、オンプレ向け最大 5,000 プレフィックス。",
     },
   },
 };

@@ -219,8 +219,8 @@ export function HubsSection() {
       </div>
       <p className="mt-3 max-w-3xl text-sm text-[var(--muted)]">
         {t({
-          en: "Since 2025, AWS Network Firewall can attach to a Transit Gateway natively: AWS runs the endpoints in a service-managed VPC and turns appliance mode on for you.",
-          ja: "2025 年から AWS Network Firewall は Transit Gateway にネイティブでアタッチでき、AWS 管理の VPC にエンドポイントを置いてアプライアンスモードも自動で有効にします。",
+          en: "Since 2025, AWS Network Firewall can attach to a Transit Gateway natively: AWS runs the endpoints in a service-managed VPC and turns appliance mode on for you. Since 2026-11-17 third-party firewalls behind a Gateway Load Balancer can attach the same way, without an inspection VPC attachment.",
+          ja: "2025 年から AWS Network Firewall は Transit Gateway にネイティブでアタッチでき、AWS 管理の VPC にエンドポイントを置いてアプライアンスモードも自動で有効にします。2026-11-17 からは、Gateway Load Balancer の背後にあるサードパーティのファイアウォールも、検査 VPC のアタッチメントなしで同じようにつなげます。",
         })}
       </p>
 

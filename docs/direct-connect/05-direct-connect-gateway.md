@@ -135,7 +135,7 @@ flowchart LR
 | Outbound (AWS to on-prem) | Each associated CNE advertises only its local routes to the DXGW. AS_PATH is preserved end to end |
 | Inbound (on-prem to AWS) | Learned into the segment route tables of the associated CNEs and routable across all Regions of the segment |
 | Allowed prefixes | Not supported. The whole segment is advertised |
-| DX BGP communities | Not supported inside Cloud WAN |
+| BGP communities | Since 2026-11-12, standard communities under your own ASN pass into the core network and back, for routing policies to match, add or remove. `7224:*`, large and extended communities are removed. If the same prefix arrives from several locations, only the best path's communities survive |
 | Static routes to the DXGW attachment | Not supported. Routes must be dynamic |
 | ASN | The DXGW ASN must be outside the core network ASN range |
 | Unsupported with DX as transport | Private IP VPN and Connect attachments |
@@ -143,7 +143,7 @@ flowchart LR
 | Pricing | Same as other Cloud WAN attachments (per hour plus per GB) |
 | Monitoring | CloudWatch Network Monitor latency and loss are supported. Network Health Indicator is not |
 
-Cloud WAN Routing Policy (GA 2025-11-20) adds route filtering, summarization, and BGP attribute manipulation across Cloud WAN attachments. You map policies to attachments with a "routing policy label", which is also offered when you create a DX gateway attachment. This partly compensates for the lack of allowed-prefix lists and DX communities on the Cloud WAN side.
+Cloud WAN Routing Policy (GA 2025-11-20) adds route filtering, summarization, and BGP attribute manipulation across Cloud WAN attachments. You map policies to attachments with a "routing policy label", which is also offered when you create a DX gateway attachment. This is the replacement for allowed-prefix lists, and since 2026-11-12 it can act on communities you set on-premises.
 
 ## SiteLink (since 2021-12-01)
 
