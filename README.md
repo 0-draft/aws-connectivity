@@ -3,7 +3,8 @@
 
 # aws-connectivity
 
-[![ci](https://github.com/0-draft/aws-connectivity/actions/workflows/ci.yml/badge.svg)](https://github.com/0-draft/aws-connectivity/actions/workflows/ci.yml)
+> [!NOTE]
+> This repository was merged into AWS Notes and archived (2026-12-27). The site is now <https://0-draft.github.io/aws-notes/connectivity/> and the source is [guides/connectivity in 0-draft/aws-notes](https://github.com/0-draft/aws-notes/tree/main/guides/connectivity). Nothing below is updated.
 
 Every way from a corporate network into AWS, drawn as a road map. A bilingual (English / 日本語) interactive explainer that puts the internet, Site-to-Site VPN, Direct Connect, SD-WAN, the AWS-side hubs (virtual private gateway, Direct Connect gateway, Transit Gateway, Cloud WAN), PrivateLink, hybrid DNS, user access and Outposts on one map, then lets you drive each road: predict what AWS will do, then step through why.
 
